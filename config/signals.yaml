@@ -1,0 +1,289 @@
+# Stockly buying signals. Edit this file to add or change a signal; no code change needed.
+#
+# Fields per signal
+#   id                 stable snake_case key (used in exports and labels)
+#   name               human label
+#   strength           one of the keys in `strengths:` below (sets the score weight)
+#   description        what the pain looks like; sent to the LLM classifier
+#   detection          text (default) or pattern (computed from many postings, see `patterns:`)
+#   direct_phrases     case-insensitive regexes for the fast keyword pass (direct mentions only)
+#   negative_phrases   if one of these appears in the same sentence, the keyword hit is dropped
+#   indirect_hints     example wordings that imply the signal; given to the LLM as guidance
+#   filing_queries     exact phrases sent to SEC EDGAR full-text search (10-K / 10-Q)
+#   stockly_alignment  Stockly modules this pain maps to (names other than Dashboard are proposals)
+#   personas           likely buyers, first one is the default
+#   outreach_hook      the "we help teams ..." half of the template outreach line
+
+strengths:
+  Very high: 5
+  High: 4
+  Medium-high: 3
+  Conditional: 1
+  Low: 0.5
+
+# Documents must pass this gate before the (paid) LLM classifier sees them.
+relevance:
+  title_regex: "(?i)\\b(planner|planning|buyer|purchas\\w*|procure\\w*|supply chain|supplier|supply|inventory|scheduler|scheduling|expedit\\w*|sourcing|commodity|production control|demand|s&op|materials?\\s+(manager|management|coordinator|planner|lead|supervisor|analyst|control|specialist|program manager|handler|operations)|operations manager|plant manager|manufacturing manager|production manager|logistics|warehouse manager|kanban|lean)\\b"
+  # Titles matching this are skipped even if they match title_regex (not supply-chain roles).
+  title_exclude_regex: "(?i)scientist|software|machine learning|\\bML\\b|\\bintern\\b|internship|co-op|marketing|media buyer|financial planning|fp&a|\\bevents?\\b|\\bsales\\b|recruit|motion planning|behavior planning|path planning|network planning|capacity planner|account|tax|legal|security engineer"
+  text_terms: [planner, planning, material, inventory, "supply chain", purchas, procure, buyer, MRP, ERP, shortage, expedit, kanban, supplier, "production control", scheduler, "S&OP", demand]
+
+signals:
+  - id: material_shortages_disrupt_production
+    name: Material shortages disrupt production
+    strength: Very high
+    description: Missing materials or parts stop or slow production lines (line-down situations, missed builds).
+    direct_phrases:
+      - "\\b(material|parts?|component|supply|raw material)\\s+shortages?\\b"
+      - "\\bshortages?\\s+(of|in)\\s+(\\w+\\s+){0,2}(materials?|parts|components)\\b"
+      - "\\bline[- ]down\\b"
+      - "\\b(production|line)\\s+(stoppages?|disruptions?)\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Keep the line running when critical parts arrive late"
+      - "Resolve missing-part issues that hold up builds"
+      - "Clear material constraints blocking work orders"
+    filing_queries: ["parts shortages", "component shortages", "material shortages", "supply shortages"]
+    stockly_alignment: [Shortage alerts, Dashboard]
+    personas: [VP Supply Chain, Materials Manager, Plant Manager]
+    outreach_hook: see shortages days earlier and protect the build schedule
+
+  - id: excess_and_shortage_coexist
+    name: Excess inventory and shortages coexist
+    strength: Very high
+    description: The company carries too much of some inventory while running short of other parts at the same time.
+    direct_phrases:
+      - "\\b(excess|overstock\\w*|surplus)\\b[^.\\n]{0,80}\\b(shortages?|stock-?outs?)\\b"
+      - "\\b(shortages?|stock-?outs?)\\b[^.\\n]{0,80}\\b(excess|overstock\\w*|surplus)\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Reduce excess and obsolete inventory while improving material availability"
+      - "Right-size inventory: less of what we don't need, more of what we do"
+    filing_queries: ["excess inventory and shortages", "shortages and excess inventory"]
+    stockly_alignment: [Inventory optimisation]
+    personas: [Director of Materials, VP Supply Chain]
+    outreach_hook: rebalance inventory so excess and shortages stop showing up together
+
+  - id: safety_stock_lead_time_review
+    name: Safety stock and lead times reviewed periodically
+    strength: Very high
+    description: Planners maintain safety stock, reorder points, min/max levels or lead-time parameters by hand on a cycle.
+    direct_phrases:
+      - "\\bsafety\\s+stock\\b"
+      - "\\breorder\\s+points?\\b"
+      - "\\bmin\\s*/\\s*max\\b|\\bmin-max\\b"
+      - "\\b(review|maintain|update|set|adjust|validate)\\w*\\s+(\\w+\\s+){0,4}lead[- ]times?\\b"
+      - "\\b(planning|MRP)\\s+parameters\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Keep item master planning data accurate"
+      - "Tune buffer levels for each part family every quarter"
+    filing_queries: ["safety stock levels"]
+    stockly_alignment: [Planning parameters]
+    personas: [Supply Chain Planning Manager, Materials Manager]
+    outreach_hook: keep safety stock and lead times current automatically instead of in quarterly spreadsheets
+
+  - id: supplier_delay_manual_investigation
+    name: Supplier delays require manual order-impact investigation
+    strength: Very high
+    description: People manually chase late suppliers and work out which customer or production orders will slip.
+    direct_phrases:
+      - "\\bsupplier\\s+(delays?|delivery\\s+(issues|problems|delays))\\b"
+      - "\\blate\\s+(supplier\\s+)?(deliveries|shipments)\\b"
+      - "\\b(investigate|assess|determine)\\w*\\s+(\\w+\\s+){0,4}(impact|effect)\\s+(of|on)\\s+(\\w+\\s+){0,3}(delays?|late)\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Chase past-due POs and tell production which jobs will slip"
+      - "Follow up with vendors on open orders and communicate risks to the schedule"
+    filing_queries: ["supplier delays", "delays from suppliers"]
+    stockly_alignment: [Supplier and PO risk]
+    personas: [Materials Manager, Purchasing Manager]
+    outreach_hook: see which orders a late PO will hit without the manual chase
+
+  - id: pfep_kanban_implementation
+    name: PFEP or Kanban implementation
+    strength: Very high
+    description: The company is rolling out Plan For Every Part, Kanban, two-bin or other pull-based replenishment.
+    direct_phrases:
+      - "\\bPFEP\\b"
+      - "\\bplan\\s+for\\s+every\\s+part\\b"
+      - "\\bkanban\\b"
+    negative_phrases: ["kanban board", "jira", "scrum", "agile", "trello", "sprint"]
+    indirect_hints:
+      - "Design point-of-use replenishment loops and two-bin systems"
+      - "Set up supermarkets and milk runs for line-side material"
+    filing_queries: ["kanban"]
+    stockly_alignment: [Replenishment (Kanban / PFEP)]
+    personas: [Plant Manager, Materials Manager, Director of Operations]
+    outreach_hook: size and maintain Kanban loops from live demand instead of one-off studies
+
+  - id: inventory_reduction_mandate
+    name: Inventory reduction mandate without service compromise
+    strength: Very high
+    description: Leadership wants lower inventory or working capital while keeping on-time delivery.
+    direct_phrases:
+      - "\\breduc(e|es|ed|ing|tion)\\s+(\\w+\\s+){0,3}inventor(y|ies)\\b(?!\\s+(discrepanc|error|variance|shrink|adjustment))"
+      - "\\binventory\\s+reduction\\b"
+      - "\\b(lower|decrease|cut)\\w*\\s+(\\w+\\s+){0,2}(inventory|working\\s+capital)\\s+(levels|investment|days)\\b"
+    negative_phrases: ["discrepanc", "shrink"]
+    indirect_hints:
+      - "Improve inventory turns and free up working capital"
+      - "Drive DIO down while hitting on-time delivery targets"
+    filing_queries: ["inventory reduction", "reduce inventory levels", "reducing inventory"]
+    stockly_alignment: [Inventory optimisation]
+    personas: [VP Operations, CFO, VP Supply Chain]
+    outreach_hook: take inventory out without hurting on-time delivery
+
+  - id: manual_daily_shortage_reports
+    name: Manual daily shortage reports
+    strength: High
+    description: Someone compiles a daily list of short parts by hand for production meetings.
+    direct_phrases:
+      - "\\bshortages?\\s+(reports?|lists?|meetings?|reviews?)\\b"
+      - "\\bdaily\\s+shortages?\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Own the morning hot list of short parts for production"
+      - "Run the daily material availability review with the build team"
+    filing_queries: []
+    stockly_alignment: [Dashboard]
+    personas: [Materials Manager, Plant Manager]
+    outreach_hook: replace the daily shortage list with live shortage alerts
+
+  - id: emergency_purchases_expediting
+    name: Emergency purchases / expediting
+    strength: High
+    description: Buyers expedite materials, place rush or emergency orders, or pay premium freight to protect dates.
+    direct_phrases:
+      - "\\bexpedit(e|es|ed|ing)\\s+(\\w+\\s+){0,4}(materials?|parts?|components?|purchase\\s+orders?|POs?|shipments?|deliveries|orders?|supplies)\\b"
+      - "\\b(expediting|expeditors?)\\b"
+      - "\\b(emergency|rush)\\s+(purchases?|orders?|buys?)\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Work with suppliers on premium freight to protect ship dates"
+      - "Pull in critical parts when demand spikes"
+    filing_queries: ["expedited freight", "expediting costs"]
+    stockly_alignment: [Supplier and PO risk]
+    personas: [Purchasing Manager, Materials Manager]
+    outreach_hook: cut expediting by flagging at-risk parts before they become emergencies
+
+  - id: confirmed_vs_requested_dates
+    name: Confirmed dates differ from requested dates
+    strength: High
+    description: Supplier-confirmed or promised dates do not match the dates the plan needs, and someone reconciles them.
+    direct_phrases:
+      - "\\b(confirm\\w*|acknowledg\\w*)\\s+(\\w+\\s+){0,4}(delivery|ship|dock|promise)\\s+dates?\\b"
+      - "\\b(promise|commit)\\s+dates?\\b"
+      - "\\b(PO|order)\\s+acknowledge?ments?\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Reconcile supplier commit dates against MRP need dates"
+      - "Push suppliers to pull in dates that miss the build plan"
+    filing_queries: []
+    stockly_alignment: [Supplier and PO risk]
+    personas: [Materials Manager, Purchasing Manager]
+    outreach_hook: compare supplier commit dates with what the plan needs, automatically
+
+  - id: frequent_schedule_revisions
+    name: Frequent production schedule revisions
+    strength: High
+    description: Production schedules are revised often (daily re-sequencing, changing priorities, constant replanning).
+    direct_phrases:
+      - "\\bschedule\\s+(changes|revisions|adjustments)\\b"
+      - "\\bre-?(schedul|sequenc)\\w*\\s+(\\w+\\s+){0,3}(orders?|production|jobs|work\\s+orders|lines?|builds?)\\b"
+      - "\\b(daily|frequent|constant)\\s+(\\w+\\s+){0,2}(re-?planning|schedule\\s+changes)\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Adjust the build plan as customer priorities change daily"
+      - "Rebalance line loading when hot orders come in"
+    filing_queries: []
+    stockly_alignment: [Scenario / schedule planning]
+    personas: [Production Planning Manager, Plant Manager]
+    outreach_hook: re-plan in minutes when priorities shift, with material impact shown up front
+
+  - id: increasing_product_variety
+    name: Increasing product variety
+    strength: High
+    description: SKU count, configurations or product lines are growing, making planning harder.
+    direct_phrases:
+      - "\\b(SKU|product)\\s+(proliferation|complexity)\\b"
+      - "\\bhigh[- ]mix\\b"
+      - "\\b(growing|expanding|increasing)\\s+(\\w+\\s+){0,2}(SKUs?|product\\s+lines?|product\\s+portfolio|product\\s+mix|product\\s+variety|configurations)\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Support a rapidly expanding catalogue of configurable products"
+      - "Plan for many low-volume variants on shared lines"
+    filing_queries: ["SKU complexity", "product proliferation"]
+    stockly_alignment: [Planning parameters]
+    personas: [VP Operations, Supply Chain Planning Manager]
+    outreach_hook: plan thousands of SKUs without adding planners
+
+  - id: planner_hiring_difficulty
+    name: Difficulty hiring experienced planners
+    strength: Medium-high
+    detection: pattern
+    description: The same planner role stays open for months, or several planner/buyer roles are open at once.
+    direct_phrases: []
+    negative_phrases: []
+    indirect_hints: []
+    filing_queries: []
+    stockly_alignment: [Planner productivity]
+    personas: [VP Supply Chain, Director of Materials]
+    outreach_hook: get more out of the planners you have while the open roles stay open
+
+  - id: knowledge_concentration
+    name: Knowledge concentrated in a few employees
+    strength: Medium-high
+    description: Planning know-how lives in a few people's heads; the role mentions tribal knowledge, single points of failure or knowledge transfer.
+    direct_phrases:
+      - "\\btribal\\s+knowledge\\b"
+      - "\\binstitutional\\s+knowledge\\b"
+      - "\\bsingle\\s+points?\\s+of\\s+failure\\b"
+      - "\\bknowledge\\s+transfer\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Document planning processes that currently live in one person's spreadsheet"
+      - "Be the backup for our senior planner"
+    filing_queries: []
+    stockly_alignment: [Planner productivity]
+    personas: [Director of Materials, VP Supply Chain]
+    outreach_hook: capture your best planner's judgement in the system, not a spreadsheet
+
+  - id: erp_modernization
+    name: ERP modernization
+    strength: Conditional
+    description: The company is implementing, migrating or upgrading its ERP. A door-opener only when paired with planning pain.
+    direct_phrases:
+      - "\\bERP\\s+(implementation|migration|upgrade|transition|conversion|selection|rollout|go-live)\\b"
+      - "\\b(implement|migrat|upgrad|transition)\\w*\\s+(\\w+\\s+){0,4}(new\\s+)?ERP\\b"
+      - "\\bS/?4\\s?HANA\\b"
+    negative_phrases: []
+    indirect_hints:
+      - "Support the cut-over to our new business system"
+    filing_queries: []   # ERP language in filings is mostly boilerplate; detected when found in other documents
+    stockly_alignment: [ERP integration layer]
+    personas: [CIO, VP Supply Chain]
+    outreach_hook: add AI planning on top of the ERP you are rolling out, without a second migration
+
+  - id: corporate_ai_initiative
+    name: Corporate AI initiative
+    strength: Low
+    description: Leadership announces an AI or digital transformation program. Context only; never a lead on its own.
+    direct_phrases:
+      - "\\b(AI|artificial intelligence|generative AI)\\s+(\\w+\\s+){0,2}(initiative|strategy|transformation|roadmap|program)\\b"
+      - "\\bdigital\\s+transformation\\b"
+    negative_phrases: []
+    indirect_hints: []
+    filing_queries: []
+    stockly_alignment: [Context only]
+    personas: [CIO]
+    outreach_hook: put your AI program to work on inventory first, where the payback is measurable
+
+# Parameters for pattern signals (computed across all postings of one company).
+patterns:
+  planner_hiring_difficulty:
+    title_regex: "(?i)\\b(material|materials|production|supply|demand|master|mrp|inventory)\\s+(planner|scheduler)\\b|\\bbuyer\\s*/\\s*planner\\b|\\bplanner\\s*/\\s*buyer\\b|\\bmaterial\\s+planner\\b"
+    min_days_open: 90
+    min_concurrent_roles: 3
+    confidence_long_open: 0.8
+    confidence_concurrent: 0.7

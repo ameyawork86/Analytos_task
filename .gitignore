@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.ruff_cache/
+# raw source cache and LLM cache are large; keep them local (a run can be replayed with --offline on the same machine)
+data/raw/
+data/llm_cache/
+data/radar.db*
+data/exports/latest*
+
+# local logs
+data/*.log

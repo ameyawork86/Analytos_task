@@ -1,0 +1,64 @@
+# Source connectors. Each top-level key under `sources` maps to a connector class in app/sources/.
+# To add a source: write one class (see app/sources/base.py) and add an entry here.
+
+http:
+  user_agent: "StocklySignalRadar/0.1 (research prototype; contact via repo issues)"
+  # SEC asks automated clients to identify themselves with a contact. Set SEC_CONTACT in .env.
+  sec_user_agent_template: "StocklySignalRadar/0.1 {contact}"
+  cache_ttl_hours: 24        # reuse cached raw responses younger than this (use --offline to never hit the network)
+  timeout_seconds: 30
+  max_retries: 4
+
+limits:
+  max_docs_per_company: 12   # supply-chain-relevant postings kept per company per run (planner roles first)
+
+sources:
+  greenhouse:
+    enabled: true
+    source_type: job_posting
+    # Public Job Board API: https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true
+    boards: [spacex, formlabs, relativity, rocketlab, flyzipline, ursamajor, vast, divergent, oura,
+             tenstorrent, kairospower, machindustries, redwoodmaterials, astranis, electraaero, figureai,
+             harbingermotors, epirus, lightmatter, psiquantum, apptronik, neuralink, olipop, peloton,
+             solidpower, vitalfarms, nuro, fervoenergy, kalshi]
+
+  lever:
+    enabled: true
+    source_type: job_posting
+    # Public Postings API: https://api.lever.co/v0/postings/{company}?mode=json
+    boards: [zoox, brightmachines, hermeus, atomcomputing, velo3d, tovala]
+
+  ashby:
+    enabled: true
+    source_type: job_posting
+    # Public Job Board API: https://api.ashbyhq.com/posting-api/job-board/{name}
+    boards: [saronic, formenergy, helion, skydio, cerebras, whoop]
+
+  edgar:
+    enabled: true
+    source_type: filing
+    # SEC EDGAR full-text search. Queries come from `filing_queries` in signals.yaml.
+    forms: ["10-K", "10-Q"]
+    lookback_days: 400
+    max_hits_per_query: 40
+    max_filings_per_company: 1   # most recent matching filing; headcount comes from the latest 10-K
+    passage_chars: 1500        # characters kept either side of a keyword hit for the LLM
+
+  jsearch:
+    enabled: true              # skipped automatically when RAPIDAPI_KEY is not set
+    source_type: job_posting
+    queries: ["material planner manufacturing", "buyer planner manufacturing", "materials manager manufacturing",
+              "production control manager", "expeditor manufacturing", "kanban coordinator"]
+    country: us
+    pages: 1
+
+  adzuna:
+    enabled: true              # skipped automatically when ADZUNA_APP_ID / ADZUNA_APP_KEY are not set
+    source_type: job_posting
+    queries: ["material planner", "buyer planner", "materials manager", "production planner", "expeditor"]
+    results_per_query: 50
+
+  gnews:
+    enabled: false             # Google News RSS rate-limits automated clients; enable for small runs
+    source_type: news
+    queries: ["kanban implementation plant", "parts shortage production halted manufacturer", "inventory reduction manufacturer"]

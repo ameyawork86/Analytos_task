@@ -1,0 +1,54 @@
+# Ideal customer profile. Every value here is configurable.
+# A company is: ICP (all known checks pass), NOT ICP (any known check fails),
+# or UNVERIFIED (nothing fails but some values are unknown). Unverified companies
+# stay in the list with a flag; they are never silently treated as ICP.
+
+industry:
+  naics_prefixes: ["31", "32", "33"]   # manufacturing
+  sic_range: [2000, 3999]              # SEC SIC codes used as a proxy for NAICS 31-33
+
+geography:
+  countries: ["US"]
+
+size:
+  min_employees: 50
+  max_employees: 5000
+
+# Postings from staffing agencies are resolved to the real employer when named, else dropped.
+staffing:
+  agency_names:
+    - Robert Half
+    - Aerotek
+    - Actalent
+    - Kelly Services
+    - Adecco
+    - Randstad
+    - ManpowerGroup
+    - Manpower
+    - Insight Global
+    - TEKsystems
+    - Allegis
+    - Express Employment
+    - Spherion
+    - Volt
+    - Yoh
+    - Kforce
+    - Beacon Hill
+    - Jobot
+    - CyberCoders
+    - Hays
+    - Michael Page
+    - PeopleReady
+    - Aston Carter
+    - Atrium
+    - Belcan
+    - Collabera
+    - Apex Systems
+  agency_phrases:
+    - "our client"
+    - "on behalf of our client"
+    - "client of ours"
+    - "we are a staffing"
+    - "staffing agency"
+    - "recruiting firm"
+    - "our customer is seeking"

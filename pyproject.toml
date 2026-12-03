@@ -1,0 +1,23 @@
+[project]
+name = "stockly-signal-radar"
+version = "0.1.0"
+description = "Finds US manufacturers showing buying signals for Stockly, with verbatim evidence."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi", "uvicorn[standard]", "pydantic>=2", "httpx", "pyyaml", "rapidfuzz",
+  "anthropic", "streamlit", "pandas", "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501", "E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

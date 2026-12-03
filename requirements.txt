@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+httpx
+tenacity
+pyyaml
+rapidfuzz
+anthropic
+streamlit
+pandas
+python-dotenv
+pytest
+ruff

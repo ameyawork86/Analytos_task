@@ -1,0 +1,41 @@
+# Scoring and tiering. See README "Scoring logic" for the formulas.
+
+# Matches below this confidence are stored but do not count toward the score.
+min_confidence: 0.6
+
+# Confidence given to keyword (regex) hits. "confirmed" = the LLM reviewed the sentence and agreed;
+# "unreviewed" = no LLM available for this document (keyword-only mode).
+keyword_confidence:
+  confirmed: 0.9
+  unreviewed: 0.75
+  # Unreviewed hits in hedged sentences ("we may experience shortages", typical 10-K risk-factor language)
+  # or very short list fragments from filings get this lower confidence, below min_confidence, so they
+  # are kept for review but do not score until the LLM confirms them.
+  unreviewed_hedged: 0.5
+hedge_regex: "(?i)\\b(may|might|could|would|if we|if our|potential(ly)?|risks?|uncertaint\\w*|no assurance|adversely)\\b"
+filing_min_fragment_words: 8
+
+# Evidence loses half its weight every N days. Filings are annual, so they decay slower.
+half_life_days:
+  job_posting: 90
+  filing: 180
+  news: 60
+  default: 90
+
+# Same signal confirmed by more source types: x(1 + per_extra_source * (n - 1)), capped.
+source_diversity:
+  per_extra_source: 0.25
+  cap: 1.5
+
+tiers:
+  hot:
+    min_score: 7.0
+    # Only these strengths count toward the Hot threshold (Conditional/Low never lift a company into Hot).
+    eligible_strengths: ["Very high", "High", "Medium-high"]
+    # And at least one match of these strengths with this confidence.
+    anchor_strengths: ["Very high", "High"]
+    anchor_min_confidence: 0.7
+  warm:
+    min_score: 3.5
+    single_very_high_min_confidence: 0.8
+  # Watch = at least one counted signal, below Warm.

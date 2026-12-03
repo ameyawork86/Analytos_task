@@ -1,0 +1,836 @@
+[
+  {
+    "generated_at": "2026-12-03T11:19:12+00:00",
+    "mode": "keyword-only",
+    "model": null,
+    "split": "all",
+    "documents": 43,
+    "negatives": 28,
+    "docs_with_llm": 0,
+    "gold_matches": {
+      "direct": 20,
+      "indirect": 10
+    },
+    "metrics": {
+      "direct": {
+        "tp": 12,
+        "fp": 17,
+        "fn": 8,
+        "precision": 0.41379310344827586,
+        "recall": 0.6,
+        "f1": 0.4897959183673469
+      },
+      "indirect": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      },
+      "any": {
+        "tp": 14,
+        "fp": 15,
+        "fn": 16,
+        "precision": 0.4827586206896552,
+        "recall": 0.4666666666666667,
+        "f1": 0.47457627118644075
+      }
+    },
+    "errors": [
+      {
+        "kind": "false positive",
+        "doc_id": "greenhouse:rocketlab:8059313003",
+        "title": "Finance Manager - Manufacturing & Supply Chain",
+        "company": "Rocket Lab",
+        "signal_id": "corporate_ai_initiative",
+        "pred": "direct",
+        "quote": "Experience leading digital transformation initiatives across finance, operations, and supply chain.",
+        "reason": "Keyword match: /\\bdigital\\s+transformation\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "greenhouse:flyzipline:7805068003",
+        "title": "Global Supply Manager",
+        "company": "Zipline",
+        "signal_id": "supplier_delay_manual_investigation",
+        "pred": "direct",
+        "quote": "You will operate at the intersection of manufacturing ramp execution, product engineering, and global sourcing\u2014delivering reliable, scalable supply for systems where component failure or late deliveries directly impact flight operations and customer outcomes.",
+        "reason": "Keyword match: /\\blate\\s+(supplier\\s+)?(deliveries|shipments)\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "greenhouse:machindustries:4527749009",
+        "title": "Production Scheduler",
+        "company": "Mach Industries",
+        "signal_id": "frequent_schedule_revisions",
+        "gold": "indirect",
+        "note": "navigating evolving priorities; evaluate impact of shifting program priorities on schedules"
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "greenhouse:machindustries:4527749009",
+        "title": "Production Scheduler",
+        "company": "Mach Industries",
+        "signal_id": "increasing_product_variety",
+        "pred": "direct",
+        "quote": "The ideal candidate thrives in a fast-paced, high-mix manufacturing environment, demonstrates strong attention to detail, and is comfortable navigating evolving priorities as programs transition from development and prototyping into rate production.",
+        "reason": "Keyword match: /\\bhigh[- ]mix\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "greenhouse:machindustries:4527749009",
+        "title": "Production Scheduler",
+        "company": "Mach Industries",
+        "signal_id": "supplier_delay_manual_investigation",
+        "gold": "indirect",
+        "note": "Evaluate the impact of ... material delays ... on production schedules"
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "greenhouse:ursamajor:4729861005",
+        "title": "Supplier Engineering Technician II",
+        "company": "Ursa Major",
+        "signal_id": "increasing_product_variety",
+        "pred": "direct",
+        "quote": "3 years of experience in manufacturing, quality, or supplier-facing roles in a high product complexity environment, such as Space, Aerospace, Defense, or Medical.",
+        "reason": "Keyword match: /\\b(SKU|product)\\s+(proliferation|complexity)\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "greenhouse:ursamajor:4729861005",
+        "title": "Supplier Engineering Technician II",
+        "company": "Ursa Major",
+        "signal_id": "confirmed_vs_requested_dates",
+        "pred": "direct",
+        "quote": "Support Supply Chain by updating contractual due dates, follow up with PO acknowledgments, update tracking and closing Purchase Orders as necessary.",
+        "reason": "Keyword match: /\\b(PO|order)\\s+acknowledge?ments?\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "greenhouse:divergent:5449178008",
+        "title": "Material Planner",
+        "company": "Divergent Technologies",
+        "signal_id": "material_shortages_disrupt_production",
+        "gold": "direct",
+        "note": "Resolve shortages, supplier delays, or quality issues promptly to protect production schedules"
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "greenhouse:divergent:5449178008",
+        "title": "Material Planner",
+        "company": "Divergent Technologies",
+        "signal_id": "confirmed_vs_requested_dates",
+        "pred": "direct",
+        "quote": "Confirming and tracking delivery dates.",
+        "reason": "Keyword match: /\\b(confirm\\w*|acknowledg\\w*)\\s+(\\w+\\s+){0,4}(delivery|ship|dock|promise)\\s+dates?\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "wrong match type",
+        "doc_id": "ashby:formenergy:6715c60a-f0a3-4867-ad8f-4efc66c488fb",
+        "title": "Production Planner",
+        "company": "Form Energy",
+        "signal_id": "erp_modernization",
+        "gold": "indirect",
+        "pred": "direct",
+        "quote": "Experience supporting ERP implementation or upgrade projects.",
+        "reason": "Keyword match: /\\bERP\\s+(implementation|migration|upgrade|transition|conversion|selection|rollout|go-live)\\b/",
+        "detector": "keyword",
+        "confidence": 0.75
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "ashby:saronic:c69d21e9-2213-44b6-9a23-c7e4637d02e0",
+        "title": "Material Expeditor",
+        "company": "Saronic Technologies",
+        "signal_id": "increasing_product_variety",
+        "pred": "direct",
+        "quote": "Experience supporting prototype builds or low-volume, high-mix manufacturing environments.",
+        "reason": "Keyword match: /\\bhigh[- ]mix\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "wrong match type",
+        "doc_id": "ashby:saronic:c69d21e9-2213-44b6-9a23-c7e4637d02e0",
+        "title": "Material Expeditor",
+        "company": "Saronic Technologies",
+        "signal_id": "supplier_delay_manual_investigation",
+        "gold": "indirect",
+        "pred": "direct",
+        "quote": "Proactively identify material shortages, late deliveries, or supply chain risks and drive timely resolution.",
+        "reason": "Keyword match: /\\blate\\s+(supplier\\s+)?(deliveries|shipments)\\b/",
+        "detector": "keyword",
+        "confidence": 0.75
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "ashby:whoop:fa31c080-9bc5-432c-b6e1-5577fcce97e7",
+        "title": "Apparel & Accessories Inventory Planner",
+        "company": "WHOOP",
+        "signal_id": "excess_and_shortage_coexist",
+        "pred": "direct",
+        "quote": "Monitor inventory levels, analyze selling trends, and proactively identify risks and opportunities, including potential stockouts, excess inventory, and slow-moving products.",
+        "reason": "Keyword match: /\\b(shortages?|stock-?outs?)\\b[^.\\n]{0,80}\\b(excess|overstock\\w*|surplus)\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "lever:zoox:9b088854-b5e0-49e2-a368-e82220c0b375",
+        "title": "Logistics MRO Associate",
+        "company": "Zoox",
+        "signal_id": "erp_modernization",
+        "pred": "direct",
+        "quote": "Experience in SAP S/4HANA EWM, TM, MM, or PM is a plus",
+        "reason": "Keyword match: /\\bS/?4\\s?HANA\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "greenhouse:formlabs:8281472",
+        "title": "Global Sourcing Manager",
+        "company": "Formlabs",
+        "signal_id": "manual_daily_shortage_reports",
+        "gold": "indirect",
+        "note": "Maintain clear-to-build reports ahead of NPI builds"
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "greenhouse:relativity:8967646002",
+        "title": "Production Planner",
+        "company": "Relativity Space",
+        "signal_id": "material_shortages_disrupt_production",
+        "gold": "indirect",
+        "note": "shortages tracked against the schedule; escalate blockers to protect the schedule"
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "greenhouse:relativity:8967646002",
+        "title": "Production Planner",
+        "company": "Relativity Space",
+        "signal_id": "manual_daily_shortage_reports",
+        "gold": "indirect",
+        "note": "daily standup ... keep the shortages assigned to you updated with current status and ETA"
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "greenhouse:relativity:8967646002",
+        "title": "Production Planner",
+        "company": "Relativity Space",
+        "signal_id": "pfep_kanban_implementation",
+        "pred": "direct",
+        "quote": "Log incoming work requests into the Kanban system on the same day you receive them, with a clear title and priority, so that every request is tracked outside of Slack.",
+        "reason": "Keyword match: /\\bkanban\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "greenhouse:vast:4611326006",
+        "title": "Demand & Supply Planner",
+        "company": "Vast",
+        "signal_id": "emergency_purchases_expediting",
+        "gold": "direct",
+        "note": "prioritize open requirements, expedites and supplier commitments"
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "greenhouse:vast:4611326006",
+        "title": "Demand & Supply Planner",
+        "company": "Vast",
+        "signal_id": "confirmed_vs_requested_dates",
+        "gold": "indirect",
+        "note": "supplier commitments against subassembly, integration, test and launch-site need dates"
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "greenhouse:flyzipline:7531483003",
+        "title": "Head of Logistics, Africa",
+        "company": "Zipline",
+        "signal_id": "emergency_purchases_expediting",
+        "gold": "indirect",
+        "note": "Drive emergency air freight towards zero"
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
+        "title": "10-K filed 2025-12-17 (period 2025-09-28)",
+        "company": "Optex Systems Holdings Inc",
+        "signal_id": "erp_modernization",
+        "gold": "direct",
+        "note": "full implementation ... of the shop floor control module within our ERP system"
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
+        "title": "10-K filed 2025-12-17 (period 2025-09-28)",
+        "company": "Optex Systems Holdings Inc",
+        "signal_id": "emergency_purchases_expediting",
+        "gold": "direct",
+        "note": "expedited our other suppliers to support the increased production levels"
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
+        "title": "10-K filed 2025-12-17 (period 2025-09-28)",
+        "company": "Optex Systems Holdings Inc",
+        "signal_id": "pfep_kanban_implementation",
+        "gold": "direct",
+        "note": "Kanban kitting on products with consistent ship weekly ship quantities"
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "edgar:0000872589-26-000034:regn-20260930.htm",
+        "title": "10-Q filed 2026-10-30 (period 2026-09-30)",
+        "company": "REGENERON PHARMACEUTICALS, INC.",
+        "signal_id": "erp_modernization",
+        "gold": "direct",
+        "note": "early stages of a multi-year project to implement a new ERP system"
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "edgar:0000872589-26-000034:regn-20260930.htm",
+        "title": "10-Q filed 2026-10-30 (period 2026-09-30)",
+        "company": "REGENERON PHARMACEUTICALS, INC.",
+        "signal_id": "safety_stock_lead_time_review",
+        "pred": "direct",
+        "quote": "For example, the impact of having to prioritize certain manufacturing-related resources for our COVID-19 monoclonal antibodies included, among other things, drawing down inventory safety stock levels for certain of our other products.",
+        "reason": "Keyword match: /\\bsafety\\s+stock\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "edgar:0000872589-26-000034:regn-20260930.htm",
+        "title": "10-Q filed 2026-10-30 (period 2026-09-30)",
+        "company": "REGENERON PHARMACEUTICALS, INC.",
+        "signal_id": "corporate_ai_initiative",
+        "gold": "direct",
+        "note": "broader digital transformation efforts"
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "edgar:0001193125-26-449723:adtn-20260930.htm",
+        "title": "10-Q filed 2026-11-05 (period 2026-09-30)",
+        "company": "ADTRAN Holdings, Inc.",
+        "signal_id": "material_shortages_disrupt_production",
+        "gold": "direct",
+        "note": "supply shortages, has prevented ... us from delivering our products on a timely basis"
+      },
+      {
+        "kind": "false negative",
+        "doc_id": "edgar:0001193125-26-449723:adtn-20260930.htm",
+        "title": "10-Q filed 2026-11-05 (period 2026-09-30)",
+        "company": "ADTRAN Holdings, Inc.",
+        "signal_id": "excess_and_shortage_coexist",
+        "gold": "indirect",
+        "note": "write downs of excess or obsolete inventory alongside real supply shortages"
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "edgar:0000060519-26-000042:lpx-20260930.htm",
+        "title": "10-Q filed 2026-11-03 (period 2026-09-30)",
+        "company": "LOUISIANA-PACIFIC CORP",
+        "signal_id": "inventory_reduction_mandate",
+        "pred": "direct",
+        "quote": "The improvement was driven by $23 million of net price gains, $4 million from higher sales volumes, and a $2 million decrease in marketing expense, partially offset by a $19 million increase in raw material, freight, and labor costs, along with $6 million of maintenance-related costs and $3 million of unfavorable inventory reduction impacts.",
+        "reason": "Keyword match: /\\binventory\\s+reduction\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "edgar:0001104659-26-036846:tmb-20251231x10k.htm",
+        "title": "10-K filed 2026-03-30 (period 2025-12-31)",
+        "company": "Terrestrial Energy Inc. /DE/",
+        "signal_id": "emergency_purchases_expediting",
+        "pred": "direct",
+        "quote": "Department of Energy (\u201cDOE\u201d) pathway (the Advanced Reactor Pilot Program) to fast-track commercial licensing activities for small and modular nuclear plants that use advanced reactor technologies, expediting their broad deployment.",
+        "reason": "Keyword match: /\\b(expediting|expeditors?)\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "edgar:0001104659-26-036846:tmb-20251231x10k.htm",
+        "title": "10-K filed 2026-03-30 (period 2025-12-31)",
+        "company": "Terrestrial Energy Inc. /DE/",
+        "signal_id": "supplier_delay_manual_investigation",
+        "pred": "direct",
+        "quote": "As a result, supplier delays, unexpected performance testing results, issues in the manufacturing process or procuring necessary materials, international procurement needs, regulatory compliance issues, component qualification issues or delays, increases in costs as a result of inflation or otherwise, and geopolitical considerations can all impact our ability to perform necessary R&D, construct",
+        "reason": "Keyword match: /\\bsupplier\\s+(delays?|delivery\\s+(issues|problems|delays))\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false positive",
+        "doc_id": "edgar:0001628280-26-009514:exhibit1052cordensupplya.htm",
+        "title": "10-K filed 2026-02-19 (period 2025-12-31)",
+        "company": "MADRIGAL PHARMACEUTICALS, INC.",
+        "signal_id": "safety_stock_lead_time_review",
+        "pred": "direct",
+        "quote": "1.87 \u201cSafety Stock\u201d or \u201cMaterials Safety Stock\u201d has the meaning set forth in Section 4.6(a).",
+        "reason": "Keyword match: /\\bsafety\\s+stock\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      }
+    ],
+    "per_doc": [
+      {
+        "doc_id": "greenhouse:tenstorrent:5302197007",
+        "gold": {
+          "emergency_purchases_expediting": "direct"
+        },
+        "pred": {
+          "emergency_purchases_expediting": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:rocketlab:8059313003",
+        "gold": {},
+        "pred": {
+          "corporate_ai_initiative": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:flyzipline:7805068003",
+        "gold": {},
+        "pred": {
+          "supplier_delay_manual_investigation": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:machindustries:4527749009",
+        "gold": {
+          "material_shortages_disrupt_production": "direct",
+          "supplier_delay_manual_investigation": "indirect",
+          "frequent_schedule_revisions": "indirect"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "increasing_product_variety": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:spacex:8912402002",
+        "gold": {
+          "material_shortages_disrupt_production": "direct"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "lever:hermeus:0918a728-79e5-4c66-9f80-1aaae6931672",
+        "gold": {
+          "emergency_purchases_expediting": "direct"
+        },
+        "pred": {
+          "emergency_purchases_expediting": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:ursamajor:4729861005",
+        "gold": {},
+        "pred": {
+          "confirmed_vs_requested_dates": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "increasing_product_variety": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:divergent:5449178008",
+        "gold": {
+          "material_shortages_disrupt_production": "direct",
+          "supplier_delay_manual_investigation": "direct"
+        },
+        "pred": {
+          "supplier_delay_manual_investigation": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "confirmed_vs_requested_dates": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "ashby:formenergy:6715c60a-f0a3-4867-ad8f-4efc66c488fb",
+        "gold": {
+          "erp_modernization": "indirect"
+        },
+        "pred": {
+          "erp_modernization": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "ashby:saronic:c69d21e9-2213-44b6-9a23-c7e4637d02e0",
+        "gold": {
+          "emergency_purchases_expediting": "direct",
+          "material_shortages_disrupt_production": "direct",
+          "supplier_delay_manual_investigation": "indirect"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "supplier_delay_manual_investigation": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "emergency_purchases_expediting": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "increasing_product_variety": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "ashby:whoop:fa31c080-9bc5-432c-b6e1-5577fcce97e7",
+        "gold": {},
+        "pred": {
+          "excess_and_shortage_coexist": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "lever:zoox:9b088854-b5e0-49e2-a368-e82220c0b375",
+        "gold": {},
+        "pred": {
+          "erp_modernization": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:kairospower:6225009004",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:formlabs:8281472",
+        "gold": {
+          "pfep_kanban_implementation": "direct",
+          "manual_daily_shortage_reports": "indirect"
+        },
+        "pred": {
+          "pfep_kanban_implementation": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:relativity:8967646002",
+        "gold": {
+          "manual_daily_shortage_reports": "indirect",
+          "material_shortages_disrupt_production": "indirect"
+        },
+        "pred": {
+          "pfep_kanban_implementation": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:vast:4611326006",
+        "gold": {
+          "emergency_purchases_expediting": "direct",
+          "confirmed_vs_requested_dates": "indirect",
+          "manual_daily_shortage_reports": "direct"
+        },
+        "pred": {
+          "manual_daily_shortage_reports": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:flyzipline:7531483003",
+        "gold": {
+          "emergency_purchases_expediting": "indirect"
+        },
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:psiquantum:8203703003",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:divergent:5498356008",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:rocketlab:7827349003",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:vast:4723412006",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "ashby:saronic:a9050093-5d77-4054-bb6c-06280eb68800",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:oura:4304779009",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:ursamajor:4737757005",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
+        "gold": {
+          "material_shortages_disrupt_production": "direct",
+          "pfep_kanban_implementation": "direct",
+          "safety_stock_lead_time_review": "direct",
+          "emergency_purchases_expediting": "direct",
+          "erp_modernization": "direct"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "safety_stock_lead_time_review": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0000872589-26-000034:regn-20260930.htm",
+        "gold": {
+          "erp_modernization": "direct",
+          "corporate_ai_initiative": "direct"
+        },
+        "pred": {
+          "safety_stock_lead_time_review": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0001193125-26-449723:adtn-20260930.htm",
+        "gold": {
+          "material_shortages_disrupt_production": "direct",
+          "excess_and_shortage_coexist": "indirect"
+        },
+        "pred": {}
+      },
+      {
+        "doc_id": "edgar:0001654954-26-003102:scnd_10k.htm",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "edgar:0000060519-26-000042:lpx-20260930.htm",
+        "gold": {},
+        "pred": {
+          "inventory_reduction_mandate": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0001104659-26-036846:tmb-20251231x10k.htm",
+        "gold": {},
+        "pred": {
+          "supplier_delay_manual_investigation": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "emergency_purchases_expediting": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0001104659-26-126257:msai-20260930x10q.htm",
+        "gold": {
+          "supplier_delay_manual_investigation": "direct"
+        },
+        "pred": {
+          "supplier_delay_manual_investigation": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0001628280-26-009514:exhibit1052cordensupplya.htm",
+        "gold": {},
+        "pred": {
+          "safety_stock_lead_time_review": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:kalshi:7522400003",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:kalshi:6598283003",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:kalshi:7492367003",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:nuro:8396167",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:nuro:8025016",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:fervoenergy:4431105009",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:formlabs:8237585",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:formlabs:8316018",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:rocketlab:7504821003",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:rocketlab:8034766003",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:zipline:8034610003",
+        "gold": {},
+        "pred": {}
+      }
+    ]
+  }
+]
