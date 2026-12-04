@@ -5,6 +5,7 @@ httpx
 tenacity
 pyyaml
 rapidfuzz
+openai>=3
 anthropic
 streamlit
 pandas

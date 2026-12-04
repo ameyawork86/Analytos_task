@@ -227,7 +227,7 @@ Read it top to bottom: a match the verifier cannot find word for word in the sou
 | Storage | SQLite via SQLModel; raw cache as files under `data/raw/` | Zero setup, committed sample DB, reproducible runs |
 | HTTP | `httpx` + `tenacity` (retries) + `urllib.robotparser` | Async fetch, backoff, robots.txt checks |
 | Matching | `rapidfuzz`, `regex`, `PyYAML` | Fuzzy company names, keyword pass, config |
-| LLM | Anthropic Python SDK, Claude Opus 5.5 at low effort, structured outputs | Indirect-signal classification and outreach lines; schema-checked JSON |
+| LLM | OpenAI Python SDK, gpt-6.2-sol at low reasoning effort, strict structured outputs (Anthropic supported as an alternative provider) | Indirect-signal classification and outreach lines; schema-checked JSON |
 | UI | Streamlit (Next.js only if time allows) | Fastest path to a run panel, filters, drill-down and run log |
 | Quality | `pytest`, `ruff`; `make eval` | Unit tests on verifier, resolver and scorer; repeatable evaluation |
 
@@ -289,16 +289,17 @@ Manufacturers rarely use Greenhouse or Lever, so an aggregator API does the disc
 
 ### 5.6 LLM usage and cost
 
-The LLM sees only documents that pass the relevance gate, with the signal catalogue in a cached system prompt and a strict JSON schema for output. The sample run uses the Message Batches API, which bills at 50%.
+The LLM sees only documents that pass the relevance gate, with the signal catalogue in a cached system prompt and a strict JSON schema for output. Provider is configurable (`config/llm.yaml`); the build uses OpenAI.
 
-Planning estimate, assuming about 3,000 input tokens per document (2,000 of them the cached catalogue) and about 800 output tokens including thinking. The real figure comes from token counts in the run log.
+Planning estimate, assuming about 3,000 input tokens per document (2,000 of them the cached catalogue) and about 800 output tokens including reasoning. The real figure comes from token counts in the run log.
 
-| Model | Input / output price per 1M tokens | Est. cost per 100 documents |
+| Model | Input / cached input / output per 1M tokens | Est. cost per 100 documents |
 | --- | --- | --- |
-| Claude Opus 5.5 (default) | $4 / $20 (cache reads $0.20) | about $2.00; about $1.00 via Batches |
-| Claude Haiku 5.5 (cost option) | $0.10 / $0.50 | about $0.07 |
+| OpenAI gpt-6.2-sol (default) | $2 / $0.10 / $10 | about $1.00 |
+| OpenAI gpt-6.1-terra | $1 / $0.05 / $5 | about $0.50 |
+| OpenAI gpt-6-luna (cost option) | $0.10 / $0.01 / $0.50 | about $0.05 |
 
-We start on Opus 5.5 and try Haiku 5.5 against the evaluation set; we switch only if indirect precision holds.
+We start on gpt-6.2-sol and try the cheaper models against the evaluation set; we switch only if indirect precision holds. (Updated 2026-12-04: originally planned on Claude Opus 5.5; switched to OpenAI.)
 
 ## 6. Non-functional requirements, risks and open questions
 

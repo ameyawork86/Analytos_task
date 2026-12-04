@@ -13,7 +13,7 @@ source  ->  extract  ->  resolve  ->  score  ->  output
 
 ```bash
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt     # macOS/Linux: .venv/bin/pip
-cp .env.example .env            # add ANTHROPIC_API_KEY (indirect signals) and SEC_CONTACT (name + email for SEC)
+cp .env.example .env            # add OPENAI_API_KEY (indirect signals) and SEC_CONTACT (name + email for SEC)
 
 python -m app.cli scan          # full scan of every enabled source (~5 min, cached afterwards)
 python -m app.cli scan --query "material planner" --region midwest
@@ -28,8 +28,12 @@ pytest -q                                      # unit tests (verifier, resolver,
 python -m eval.run_eval                        # precision / recall on the labelled set -> eval/report.md
 ```
 
-Without `ANTHROPIC_API_KEY` everything still runs in **keyword-only mode** (direct mentions only, and hedged
+Without an LLM key everything still runs in **keyword-only mode** (direct mentions only, and hedged
 filing language is held below the scoring threshold); the run log says which mode was used.
+
+**LLM provider.** `config/llm.yaml` sets `provider: openai` (default, model `gpt-6.2-sol`, reasoning effort
+`low`) or `provider: anthropic`. Both use strict JSON-schema structured outputs with the same schema and prompt;
+only `app/extract/llm.py` knows which SDK is behind it. Responses are cached by provider + model + prompt hash.
 
 ## Architecture
 
@@ -111,10 +115,19 @@ direct, 10 indirect). Split dev/test; regex changes were made only from dev erro
 
 ## Cost per 100 documents
 
-Measured from token counts in the run log (`input_tokens`, `output_tokens`, cache tokens, priced from
+Measured from token counts in the run log (`input_tokens`, `output_tokens`, cached tokens, priced from
 `config/llm.yaml`). See the "Sample run" section for the measured figure. Keyword-only mode costs $0.
-Planning estimate before measuring: ~$2 per 100 documents on Claude Opus 5.5 at low effort, ~$0.07 on
-Claude Haiku 5.5 (switch with `model:` in `config/llm.yaml`; re-run the evaluation before switching).
+Planning estimate before measuring (about 3,000 input tokens of which 2,000 are the cached signal catalogue,
+and about 800 output tokens including reasoning, per document):
+
+| Model | $ per 1M tokens (input / cached input / output) | Est. per 100 documents |
+| --- | --- | --- |
+| `gpt-6.2-sol` (default) | 2.00 / 0.10 / 10.00 | about $1.00 |
+| `gpt-6.1-terra` | 1.00 / 0.05 / 5.00 | about $0.50 |
+| `gpt-6-luna` | 0.10 / 0.01 / 0.50 | about $0.05 |
+
+Prices are OpenAI's standard list prices checked on 2026-12-04. Switch with `model:` in `config/llm.yaml`, and
+re-run the evaluation before switching, since precision may differ by model.
 
 ## Sample run
 

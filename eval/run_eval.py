@@ -1,6 +1,6 @@
 """Evaluate signal detection against the hand-labelled set.
 
-  python -m eval.run_eval                 # current config; uses the LLM if ANTHROPIC_API_KEY is set (cached afterwards)
+  python -m eval.run_eval                 # current config; uses the LLM if the configured provider key is set (cached afterwards)
   python -m eval.run_eval --keyword-only  # ablation: keyword pass only
   python -m eval.run_eval --split test    # report on one split
 
@@ -97,7 +97,7 @@ def evaluate(keyword_only: bool = False, split: str | None = None) -> dict:
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "mode": "keyword-only" if keyword_only else ("hybrid (keyword + LLM)" if llm_docs else "keyword-only (no LLM available)"),
-        "model": settings.llm.model if llm_docs else None,
+        "model": f"{settings.llm.provider}:{settings.llm.model}" if llm_docs else None,
         "split": split or "all",
         "documents": len(labels), "negatives": n_neg, "docs_with_llm": llm_docs,
         "gold_matches": {t: sum(1 for l in labels for g in l["labels"] if g["match_type"] == t and g["signal_id"] not in EXCLUDED)

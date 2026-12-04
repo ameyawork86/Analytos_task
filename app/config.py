@@ -122,7 +122,15 @@ class IcpConfig(BaseModel):
 
 class LlmConfig(BaseModel):
     enabled: bool = True
+    provider: str = "openai"
     model: str
+
+    @field_validator("provider")
+    @classmethod
+    def _provider(cls, v: str) -> str:
+        if v not in ("openai", "anthropic"):
+            raise ValueError(f"llm.provider must be 'openai' or 'anthropic', got {v!r}")
+        return v
     effort: str = "low"
     max_tokens: int = 8000
     concurrency: int = 4

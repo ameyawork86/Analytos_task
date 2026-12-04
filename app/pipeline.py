@@ -63,7 +63,7 @@ def run_scan(scan: ScanRequest, mode: str = "on_demand", offline: bool = False, 
 def _run(scan, mode, offline, refresh, store, settings, runlog: RunLog, export: bool) -> None:
     fetcher = Fetcher(runlog, settings.sources.http, offline=offline, refresh=refresh)
     llm = LlmClient(settings, runlog, offline=offline)
-    runlog.stats.llm_mode = (f"{settings.llm.model} (effort {settings.llm.effort})" if llm.enabled
+    runlog.stats.llm_mode = (f"{settings.llm.provider}:{settings.llm.model} (effort {settings.llm.effort})" if llm.enabled
                              else f"keyword-only ({llm.disabled_reason}); cached LLM results reused if present")
     runlog.info("pipeline", "start", f"mode={mode} llm={runlog.stats.llm_mode} config={settings.config_hash}")
     _expand_companies(settings, store, scan)

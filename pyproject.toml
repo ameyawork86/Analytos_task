@@ -5,7 +5,7 @@ description = "Finds US manufacturers showing buying signals for Stockly, with v
 requires-python = ">=3.11"
 dependencies = [
   "fastapi", "uvicorn[standard]", "pydantic>=2", "httpx", "pyyaml", "rapidfuzz",
-  "anthropic", "streamlit", "pandas", "python-dotenv",
+  "openai>=3", "anthropic", "streamlit", "pandas", "python-dotenv",
 ]
 
 [project.optional-dependencies]
