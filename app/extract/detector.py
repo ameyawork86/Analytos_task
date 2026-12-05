@@ -84,16 +84,19 @@ class Detector:
             )
         for i, c in enumerate(candidates):
             v = verdicts.get(i)
-            if v and v.get("verdict") == "reject":
+            rejected = bool(v and v.get("verdict") == "reject")
+            if rejected:  # logged as a rejection, and kept below min_confidence so a reviewer can still see it
                 res.rejections.append(Rejection(document_id=doc.id, signal_id=c.signal_id, quote=c.sentence,
                                                 reason=f"LLM rejected keyword hit: {v.get('reason', '')}", detector="keyword"))
-                continue
             ok, start, why = self._verify(doc, c.sentence, min_words=2)
             if not ok:
                 res.rejections.append(Rejection(document_id=doc.id, signal_id=c.signal_id, quote=c.sentence, reason=why, detector="keyword"))
                 continue
             confirmed = bool(v and v.get("verdict") == "confirm")
-            if confirmed:
+            if rejected:
+                conf = self.kw_conf.get("llm_rejected", 0.3)
+                reason = f"LLM rejected keyword hit /{c.pattern}/ (kept for review, not scored): {v.get('reason', '')}"
+            elif confirmed:
                 conf, reason = self.kw_conf["confirmed"], v.get("reason", "")
             elif self._hedged(doc, c.sentence):
                 conf, reason = self.kw_conf.get("unreviewed_hedged", 0.5), f"Keyword match /{c.pattern}/ in hedged or fragmentary text; needs LLM review"

@@ -26,7 +26,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     monkeypatch.setattr("app.extract.llm.DATA_DIR", tmp_path)
     s = load_settings()
-    s.llm.provider, s.llm.model = "openai", "gpt-6.2-sol"
+    s.llm.provider, s.llm.model, s.llm.effort = "openai", "gpt-6.2-sol", "low"  # fixed, independent of llm.yaml
     runlog = RunLog(Store(tmp_path / "t.db"), "test", {}, "h")
     c = LlmClient(s, runlog)
     return c, runlog

@@ -173,7 +173,7 @@ def _run(scan, mode, offline, refresh, store, settings, runlog: RunLog, export: 
             by_company.setdefault(cid, []).append((m, doc_by_id[m["document_id"]]))
     scores = []
     for cid, ev in by_company.items():
-        s = score_company(settings, cid, ev)
+        s = score_company(settings, cid, ev, icp_status=companies[cid].icp_status if cid in companies else None)
         if s:
             quotes = {}
             for m, _ in sorted(ev, key=lambda x: -x[0]["confidence"]):

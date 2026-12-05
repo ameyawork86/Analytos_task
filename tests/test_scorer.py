@@ -63,3 +63,18 @@ def test_recency_decay():
     fresh = score_company(S, "a", [(match("a", "pfep_kanban_implementation", 0.9), doc("a", 0))], now=NOW)
     old = score_company(S, "b", [(match("b", "pfep_kanban_implementation", 0.9), doc("b", 90))], now=NOW)
     assert old.score == pytest.approx(fresh.score / 2, rel=1e-3)
+
+
+def test_unverified_company_caps_at_warm():
+    ev = [(match("a", "pfep_kanban_implementation", 0.95), doc("a", 0)),
+          (match("b", "manual_daily_shortage_reports", 0.8), doc("b", 30))]
+    assert score_company(S, "co", ev, now=NOW, icp_status="icp").tier == "Hot"
+    capped = score_company(S, "co", ev, now=NOW, icp_status="unverified")
+    assert capped.tier == "Warm" and capped.score == pytest.approx(7.29, abs=0.01)  # score unchanged, only the tier
+
+
+def test_single_stale_very_high_mention_is_watch_not_warm():
+    fresh = score_company(S, "a", [(match("a", "inventory_reduction_mandate", 0.9), doc("a", 30, "filing"))], now=NOW)
+    stale = score_company(S, "b", [(match("b", "inventory_reduction_mandate", 0.9), doc("b", 400, "filing"))], now=NOW)
+    assert fresh.tier == "Warm"   # 5 x 0.9 x 2^(-30/180) = 4.0
+    assert stale.tier == "Watch"  # 5 x 0.9 x 2^(-400/180) = 0.96: still listed, but not Warm

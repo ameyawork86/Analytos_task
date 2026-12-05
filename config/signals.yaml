@@ -32,7 +32,7 @@ signals:
   - id: material_shortages_disrupt_production
     name: Material shortages disrupt production
     strength: Very high
-    description: Missing materials or parts stop or slow production lines (line-down situations, missed builds).
+    description: Missing materials or parts stop, slow or limit production or delay shipments (line-down situations, missed builds, late deliveries because parts are short). In a job posting, a duty to find and resolve shortages that threaten the production schedule shows it.
     direct_phrases:
       - "\\b(material|parts?|component|supply|raw material)\\s+shortages?\\b"
       - "\\bshortages?\\s+(of|in)\\s+(\\w+\\s+){0,2}(materials?|parts|components)\\b"
@@ -43,6 +43,7 @@ signals:
       - "Keep the line running when critical parts arrive late"
       - "Resolve missing-part issues that hold up builds"
       - "Clear material constraints blocking work orders"
+      - "Supply shortages have prevented us from delivering our products on a timely basis"
     filing_queries: ["parts shortages", "component shortages", "material shortages", "supply shortages"]
     stockly_alignment: [Shortage alerts, Dashboard]
     personas: [VP Supply Chain, Materials Manager, Plant Manager]
@@ -67,7 +68,7 @@ signals:
   - id: safety_stock_lead_time_review
     name: Safety stock and lead times reviewed periodically
     strength: Very high
-    description: Planners maintain safety stock, reorder points, min/max levels or lead-time parameters by hand on a cycle.
+    description: Planners set, maintain or adjust safety stock, reorder points, min/max levels or lead-time parameters by hand, on a cycle or in reaction to supply problems (for example raising buffer stock because lead times grew).
     direct_phrases:
       - "\\bsafety\\s+stock\\b"
       - "\\breorder\\s+points?\\b"
@@ -78,6 +79,7 @@ signals:
     indirect_hints:
       - "Keep item master planning data accurate"
       - "Tune buffer levels for each part family every quarter"
+      - "We increased inventory levels of critical components to cover longer supplier lead times"
     filing_queries: ["safety stock levels"]
     stockly_alignment: [Planning parameters]
     personas: [Supply Chain Planning Manager, Materials Manager]
@@ -86,7 +88,7 @@ signals:
   - id: supplier_delay_manual_investigation
     name: Supplier delays require manual order-impact investigation
     strength: Very high
-    description: People manually chase late suppliers and work out which customer or production orders will slip.
+    description: People manually chase late suppliers and work out which customer or production orders will slip. In a filing, a reported supplier delay that pushed out the company's own orders, deliveries or installations shows it.
     direct_phrases:
       - "\\bsupplier\\s+(delays?|delivery\\s+(issues|problems|delays))\\b"
       - "\\blate\\s+(supplier\\s+)?(deliveries|shipments)\\b"
@@ -145,6 +147,7 @@ signals:
     indirect_hints:
       - "Own the morning hot list of short parts for production"
       - "Run the daily material availability review with the build team"
+      - "Keep the shortages assigned to you updated with status and ETA for the daily stand-up"
     filing_queries: []
     stockly_alignment: [Dashboard]
     personas: [Materials Manager, Plant Manager]
@@ -268,7 +271,7 @@ signals:
   - id: corporate_ai_initiative
     name: Corporate AI initiative
     strength: Low
-    description: Leadership announces an AI or digital transformation program. Context only; never a lead on its own.
+    description: Leadership announces a company-wide AI or digital transformation program (stated in a filing, press release or as the company's program in a posting). A role that builds dashboards, analytics, data products or AI-enabled reports is not a corporate initiative. Context only; never a lead on its own.
     direct_phrases:
       - "\\b(AI|artificial intelligence|generative AI)\\s+(\\w+\\s+){0,2}(initiative|strategy|transformation|roadmap|program)\\b"
       - "\\bdigital\\s+transformation\\b"

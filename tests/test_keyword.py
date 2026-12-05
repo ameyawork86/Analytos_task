@@ -26,3 +26,13 @@ def test_quote_is_the_containing_sentence():
     text = "About us. We build rockets.\n- Maintain safety stock levels for 2,000 parts.\n- Other duties."
     c = [x for x in KM.find(text) if x.signal_id == "safety_stock_lead_time_review"][0]
     assert c.sentence == "Maintain safety stock levels for 2,000 parts."
+
+
+def test_soft_line_wraps_in_filings_stay_in_one_sentence():
+    text = "Activities:\n\n-\n\nKanban\nkitting on products with consistent weekly ship quantities\n\n-\n\nDaily\nreview of yields"
+    c = [x for x in KM.find(text) if x.signal_id == "pfep_kanban_implementation"][0]
+    assert " ".join(c.sentence.split()) == "Kanban kitting on products with consistent weekly ship quantities"
+    # bullets and headings in postings still split: next line starts with a capital or a dash
+    text2 = "Responsibilities\nMaintain safety stock levels.\n- Expedite parts"
+    c2 = [x for x in KM.find(text2) if x.signal_id == "safety_stock_lead_time_review"][0]
+    assert c2.sentence == "Maintain safety stock levels."

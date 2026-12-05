@@ -3,7 +3,7 @@
 enabled: true
 provider: openai          # openai | anthropic
 model: gpt-6.2-sol        # cheaper options: gpt-6.1-terra, gpt-6-luna (re-run the evaluation before switching)
-effort: low               # reasoning effort: none | minimal | low | medium | high
+effort: medium            # reasoning effort: none | minimal | low | medium | high. medium chosen on the dev split (beat low on indirect matches at the same cost; high was no better)
 max_tokens: 8000          # upper bound on output incl. reasoning tokens
 concurrency: 4
 cost_cap_usd: 15.0        # stop LLM calls for the run once spend reaches this
@@ -17,7 +17,7 @@ pricing:
   gpt-6-luna:        {input: 0.10, output: 0.50,  cache_read: 0.01}
   claude-opus-5-5:   {input: 4.00, output: 20.00, cache_write: 5.00, cache_read: 0.20}
   claude-sonnet-5-5: {input: 2.00, output: 10.00, cache_write: 2.50, cache_read: 0.10}
-  claude-haiku-5-5:  {input: 0.10, output: 0.50}
+  claude-haiku-5-5:  {input: 0.10, output: 0.50,  cache_write: 0.125, cache_read: 0.01}
 
 outreach:
   enabled: true

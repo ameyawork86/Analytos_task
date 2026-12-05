@@ -6,8 +6,10 @@
 
 Tiers: Hot needs Score over Very high/High/Medium-high signals >= hot.min_score AND one Very high/High match with
 confidence >= anchor_min_confidence (so Conditional/Low signals can never make a company Hot). Warm needs
-Score >= warm.min_score or a single Very high match with confidence >= single_very_high_min_confidence.
-Watch is everything else with at least one counted signal.
+Score >= warm.min_score or a single Very high match with confidence >= single_very_high_min_confidence whose decayed
+evidence score is >= single_very_high_min_score (so one stale mention cannot make a company Warm).
+Watch is everything else with at least one counted signal. With hot.require_icp, a company whose ICP status is
+not "icp" (unverified) is capped at Warm.
 """
 from __future__ import annotations
 
@@ -27,7 +29,7 @@ def evidence_date(doc: Document) -> datetime:
 
 
 def score_company(settings: Settings, company_id: str, evidence: list[tuple[dict, Document]],
-                  now: datetime | None = None) -> CompanyScore | None:
+                  now: datetime | None = None, icp_status: str | None = None) -> CompanyScore | None:
     """evidence: (match row as dict, its document). Returns None if nothing counts."""
     now = now or datetime.now(timezone.utc)
     sc = settings.scoring
@@ -64,10 +66,10 @@ def score_company(settings: Settings, company_id: str, evidence: list[tuple[dict
 
     anchors = [m for items in per_signal.values() for _, m, _, _, _ in items
                if sigs[m["signal_id"]].strength in hot_cfg.anchor_strengths and m["confidence"] >= hot_cfg.anchor_min_confidence]
-    single_vh = any(m["confidence"] >= warm_cfg.single_very_high_min_confidence
-                    for items in per_signal.values() for _, m, _, _, _ in items
+    single_vh = any(m["confidence"] >= warm_cfg.single_very_high_min_confidence and ev_score >= warm_cfg.single_very_high_min_score
+                    for items in per_signal.values() for ev_score, m, _, _, _ in items
                     if sigs[m["signal_id"]].strength == "Very high")
-    if hot_score >= hot_cfg.min_score and anchors:
+    if hot_score >= hot_cfg.min_score and anchors and not (hot_cfg.require_icp and icp_status not in (None, "icp")):
         tier = "Hot"
     elif total >= warm_cfg.min_score or single_vh:
         tier = "Warm"

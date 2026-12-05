@@ -88,11 +88,13 @@ class TierHot(BaseModel):
     eligible_strengths: list[str]
     anchor_strengths: list[str]
     anchor_min_confidence: float
+    require_icp: bool = False  # only companies whose ICP checks all pass can be Hot; unverified ones cap at Warm
 
 
 class TierWarm(BaseModel):
     min_score: float
     single_very_high_min_confidence: float
+    single_very_high_min_score: float = 0.0  # ...and its decayed evidence score must reach this (stale evidence stays Watch)
 
 
 class Tiers(BaseModel):
@@ -102,7 +104,7 @@ class Tiers(BaseModel):
 
 class ScoringConfig(BaseModel):
     min_confidence: float
-    keyword_confidence: dict[str, float] = {"confirmed": 0.9, "unreviewed": 0.75, "unreviewed_hedged": 0.5}
+    keyword_confidence: dict[str, float] = {"confirmed": 0.9, "unreviewed": 0.75, "unreviewed_hedged": 0.5, "llm_rejected": 0.3}
     hedge_regex: str = ""
     filing_min_fragment_words: int = 8
     half_life_days: dict[str, float]

@@ -53,7 +53,9 @@ def test_llm_confirms_rejects_and_adds_indirect_with_verified_quotes():
     det = Detector(s, FakeLlm(s, reply))
     res = det.detect(doc())
     got = {m.signal_id: m for m in res.matches}
-    assert "pfep_kanban_implementation" not in got
+    kept = got["pfep_kanban_implementation"]                           # LLM-rejected keyword hit: kept for review, never scored
+    assert kept.confidence == s.scoring.keyword_confidence["llm_rejected"] < s.scoring.min_confidence
+    assert "kept for review" in kept.reason and "work-request board" in kept.reason
     assert got["emergency_purchases_expediting"].confidence == s.scoring.keyword_confidence["confirmed"]
     assert got["manual_daily_shortage_reports"].match_type == "indirect"
     assert "material_shortages_disrupt_production" not in got          # invented quote rejected by the verifier

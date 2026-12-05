@@ -51,12 +51,36 @@ def html_to_text(raw: str) -> str:
 _SENT_END = re.compile(r"(?<=[.!?;])\s+(?=[A-Z(\"'])|\n+")
 
 
+def _hard_newline(text: str, i: int) -> bool:
+    """A newline ends a sentence unless it is a soft wrap: a single newline, not after sentence punctuation,
+    followed by a lowercase word. SEC filings wrap lines mid-sentence ("Kanban\\nkitting on products ...")."""
+    if text[i + 1 : i + 2] == "\n" or (i > 0 and text[i - 1] == "\n"):
+        return True
+    prev = text[:i].rstrip(" \t")[-1:]
+    nxt = text[i + 1 : i + 2]
+    return not (nxt.islower() and prev not in (".", "!", "?", ";", ":", ""))
+
+
+def _rfind_hard_newline(text: str, before: int) -> int:
+    i = text.rfind("\n", 0, before)
+    while i != -1 and not _hard_newline(text, i):
+        i = text.rfind("\n", 0, i)
+    return i
+
+
+def _find_hard_newline(text: str, after: int) -> int:
+    i = text.find("\n", after)
+    while i != -1 and not _hard_newline(text, i):
+        i = text.find("\n", i + 1)
+    return i
+
+
 def sentence_around(text: str, start: int, end: int, max_len: int = 400) -> tuple[str, int]:
     """Return the sentence/bullet containing text[start:end] and its start offset."""
-    left = max(text.rfind("\n", 0, start), max(text.rfind(". ", 0, start), text.rfind("; ", 0, start)) + 1)
+    left = max(_rfind_hard_newline(text, start), max(text.rfind(". ", 0, start), text.rfind("; ", 0, start)) + 1)
     s = left + 1 if left >= 0 and text[left : left + 1] in ("\n", " ") else max(left, 0)
     s = max(s, 0)
-    candidates = [i for i in (text.find("\n", end), text.find(". ", end), text.find("; ", end)) if i != -1]
+    candidates = [i for i in (_find_hard_newline(text, end), text.find(". ", end), text.find("; ", end)) if i != -1]
     e = min(candidates) + 1 if candidates else len(text)
     sent = text[s:e].strip()
     if sent.startswith("- "):

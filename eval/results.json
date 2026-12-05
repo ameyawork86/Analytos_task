@@ -1,45 +1,166 @@
 [
   {
-    "generated_at": "2026-12-03T11:19:12+00:00",
+    "generated_at": "2026-12-05T09:39:35+00:00",
     "mode": "keyword-only",
     "model": null,
     "split": "all",
-    "documents": 43,
-    "negatives": 28,
+    "documents": 61,
+    "negatives": 37,
     "docs_with_llm": 0,
     "gold_matches": {
-      "direct": 20,
-      "indirect": 10
+      "direct": 33,
+      "indirect": 11
     },
     "metrics": {
       "direct": {
-        "tp": 12,
-        "fp": 17,
-        "fn": 8,
-        "precision": 0.41379310344827586,
-        "recall": 0.6,
-        "f1": 0.4897959183673469
+        "tp": 23,
+        "fp": 21,
+        "fn": 10,
+        "precision": 0.5227272727272727,
+        "recall": 0.696969696969697,
+        "f1": 0.5974025974025974
       },
       "indirect": {
         "tp": 0,
         "fp": 0,
-        "fn": 10,
+        "fn": 11,
         "precision": null,
         "recall": 0.0,
         "f1": null
       },
       "any": {
-        "tp": 14,
-        "fp": 15,
-        "fn": 16,
-        "precision": 0.4827586206896552,
-        "recall": 0.4666666666666667,
-        "f1": 0.47457627118644075
+        "tp": 25,
+        "fp": 19,
+        "fn": 19,
+        "precision": 0.5681818181818182,
+        "recall": 0.5681818181818182,
+        "f1": 0.5681818181818182
       }
+    },
+    "by_split": {
+      "holdout": {
+        "direct": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.7142857142857143,
+          "recall": 0.7692307692307693,
+          "f1": 0.7407407407407408
+        },
+        "indirect": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "any": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.7142857142857143,
+          "recall": 0.7142857142857143,
+          "f1": 0.7142857142857143
+        }
+      },
+      "test": {
+        "direct": {
+          "tp": 7,
+          "fp": 10,
+          "fn": 4,
+          "precision": 0.4117647058823529,
+          "recall": 0.6363636363636364,
+          "f1": 0.5
+        },
+        "indirect": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "any": {
+          "tp": 8,
+          "fp": 9,
+          "fn": 8,
+          "precision": 0.47058823529411764,
+          "recall": 0.5,
+          "f1": 0.48484848484848486
+        }
+      },
+      "dev": {
+        "direct": {
+          "tp": 6,
+          "fp": 7,
+          "fn": 3,
+          "precision": 0.46153846153846156,
+          "recall": 0.6666666666666666,
+          "f1": 0.5454545454545455
+        },
+        "indirect": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "any": {
+          "tp": 7,
+          "fp": 6,
+          "fn": 7,
+          "precision": 0.5384615384615384,
+          "recall": 0.5,
+          "f1": 0.5185185185185186
+        }
+      },
+      "all": {
+        "direct": {
+          "tp": 23,
+          "fp": 21,
+          "fn": 10,
+          "precision": 0.5227272727272727,
+          "recall": 0.696969696969697,
+          "f1": 0.5974025974025974
+        },
+        "indirect": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 11,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "any": {
+          "tp": 25,
+          "fp": 19,
+          "fn": 19,
+          "precision": 0.5681818181818182,
+          "recall": 0.5681818181818182,
+          "f1": 0.5681818181818182
+        }
+      }
+    },
+    "split_sizes": {
+      "holdout": 18,
+      "test": 21,
+      "dev": 22
+    },
+    "llm": {
+      "calls": 0,
+      "cache_hits": 0,
+      "failed_calls": 0,
+      "failures": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
     },
     "errors": [
       {
         "kind": "false positive",
+        "split": "test",
         "doc_id": "greenhouse:rocketlab:8059313003",
         "title": "Finance Manager - Manufacturing & Supply Chain",
         "company": "Rocket Lab",
@@ -53,6 +174,7 @@
       },
       {
         "kind": "false positive",
+        "split": "dev",
         "doc_id": "greenhouse:flyzipline:7805068003",
         "title": "Global Supply Manager",
         "company": "Zipline",
@@ -66,15 +188,17 @@
       },
       {
         "kind": "false negative",
+        "split": "test",
         "doc_id": "greenhouse:machindustries:4527749009",
         "title": "Production Scheduler",
         "company": "Mach Industries",
-        "signal_id": "frequent_schedule_revisions",
+        "signal_id": "supplier_delay_manual_investigation",
         "gold": "indirect",
-        "note": "navigating evolving priorities; evaluate impact of shifting program priorities on schedules"
+        "note": "Evaluate the impact of ... material delays ... on production schedules"
       },
       {
         "kind": "false positive",
+        "split": "test",
         "doc_id": "greenhouse:machindustries:4527749009",
         "title": "Production Scheduler",
         "company": "Mach Industries",
@@ -88,15 +212,17 @@
       },
       {
         "kind": "false negative",
+        "split": "test",
         "doc_id": "greenhouse:machindustries:4527749009",
         "title": "Production Scheduler",
         "company": "Mach Industries",
-        "signal_id": "supplier_delay_manual_investigation",
+        "signal_id": "frequent_schedule_revisions",
         "gold": "indirect",
-        "note": "Evaluate the impact of ... material delays ... on production schedules"
+        "note": "navigating evolving priorities; evaluate impact of shifting program priorities on schedules"
       },
       {
         "kind": "false positive",
+        "split": "dev",
         "doc_id": "greenhouse:ursamajor:4729861005",
         "title": "Supplier Engineering Technician II",
         "company": "Ursa Major",
@@ -110,6 +236,7 @@
       },
       {
         "kind": "false positive",
+        "split": "dev",
         "doc_id": "greenhouse:ursamajor:4729861005",
         "title": "Supplier Engineering Technician II",
         "company": "Ursa Major",
@@ -123,6 +250,7 @@
       },
       {
         "kind": "false negative",
+        "split": "test",
         "doc_id": "greenhouse:divergent:5449178008",
         "title": "Material Planner",
         "company": "Divergent Technologies",
@@ -132,6 +260,7 @@
       },
       {
         "kind": "false positive",
+        "split": "test",
         "doc_id": "greenhouse:divergent:5449178008",
         "title": "Material Planner",
         "company": "Divergent Technologies",
@@ -145,6 +274,7 @@
       },
       {
         "kind": "wrong match type",
+        "split": "dev",
         "doc_id": "ashby:formenergy:6715c60a-f0a3-4867-ad8f-4efc66c488fb",
         "title": "Production Planner",
         "company": "Form Energy",
@@ -158,6 +288,7 @@
       },
       {
         "kind": "false positive",
+        "split": "test",
         "doc_id": "ashby:saronic:c69d21e9-2213-44b6-9a23-c7e4637d02e0",
         "title": "Material Expeditor",
         "company": "Saronic Technologies",
@@ -171,6 +302,7 @@
       },
       {
         "kind": "wrong match type",
+        "split": "test",
         "doc_id": "ashby:saronic:c69d21e9-2213-44b6-9a23-c7e4637d02e0",
         "title": "Material Expeditor",
         "company": "Saronic Technologies",
@@ -184,6 +316,7 @@
       },
       {
         "kind": "false positive",
+        "split": "dev",
         "doc_id": "ashby:whoop:fa31c080-9bc5-432c-b6e1-5577fcce97e7",
         "title": "Apparel & Accessories Inventory Planner",
         "company": "WHOOP",
@@ -197,6 +330,7 @@
       },
       {
         "kind": "false positive",
+        "split": "test",
         "doc_id": "lever:zoox:9b088854-b5e0-49e2-a368-e82220c0b375",
         "title": "Logistics MRO Associate",
         "company": "Zoox",
@@ -210,6 +344,7 @@
       },
       {
         "kind": "false negative",
+        "split": "test",
         "doc_id": "greenhouse:formlabs:8281472",
         "title": "Global Sourcing Manager",
         "company": "Formlabs",
@@ -218,25 +353,8 @@
         "note": "Maintain clear-to-build reports ahead of NPI builds"
       },
       {
-        "kind": "false negative",
-        "doc_id": "greenhouse:relativity:8967646002",
-        "title": "Production Planner",
-        "company": "Relativity Space",
-        "signal_id": "material_shortages_disrupt_production",
-        "gold": "indirect",
-        "note": "shortages tracked against the schedule; escalate blockers to protect the schedule"
-      },
-      {
-        "kind": "false negative",
-        "doc_id": "greenhouse:relativity:8967646002",
-        "title": "Production Planner",
-        "company": "Relativity Space",
-        "signal_id": "manual_daily_shortage_reports",
-        "gold": "indirect",
-        "note": "daily standup ... keep the shortages assigned to you updated with current status and ETA"
-      },
-      {
         "kind": "false positive",
+        "split": "dev",
         "doc_id": "greenhouse:relativity:8967646002",
         "title": "Production Planner",
         "company": "Relativity Space",
@@ -250,6 +368,27 @@
       },
       {
         "kind": "false negative",
+        "split": "dev",
+        "doc_id": "greenhouse:relativity:8967646002",
+        "title": "Production Planner",
+        "company": "Relativity Space",
+        "signal_id": "material_shortages_disrupt_production",
+        "gold": "indirect",
+        "note": "shortages tracked against the schedule; escalate blockers to protect the schedule"
+      },
+      {
+        "kind": "false negative",
+        "split": "dev",
+        "doc_id": "greenhouse:relativity:8967646002",
+        "title": "Production Planner",
+        "company": "Relativity Space",
+        "signal_id": "manual_daily_shortage_reports",
+        "gold": "indirect",
+        "note": "daily standup ... keep the shortages assigned to you updated with current status and ETA"
+      },
+      {
+        "kind": "false negative",
+        "split": "test",
         "doc_id": "greenhouse:vast:4611326006",
         "title": "Demand & Supply Planner",
         "company": "Vast",
@@ -259,6 +398,7 @@
       },
       {
         "kind": "false negative",
+        "split": "test",
         "doc_id": "greenhouse:vast:4611326006",
         "title": "Demand & Supply Planner",
         "company": "Vast",
@@ -268,6 +408,7 @@
       },
       {
         "kind": "false negative",
+        "split": "dev",
         "doc_id": "greenhouse:flyzipline:7531483003",
         "title": "Head of Logistics, Africa",
         "company": "Zipline",
@@ -277,6 +418,7 @@
       },
       {
         "kind": "false negative",
+        "split": "dev",
         "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
         "title": "10-K filed 2025-12-17 (period 2025-09-28)",
         "company": "Optex Systems Holdings Inc",
@@ -286,6 +428,7 @@
       },
       {
         "kind": "false negative",
+        "split": "dev",
         "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
         "title": "10-K filed 2025-12-17 (period 2025-09-28)",
         "company": "Optex Systems Holdings Inc",
@@ -294,25 +437,8 @@
         "note": "expedited our other suppliers to support the increased production levels"
       },
       {
-        "kind": "false negative",
-        "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
-        "title": "10-K filed 2025-12-17 (period 2025-09-28)",
-        "company": "Optex Systems Holdings Inc",
-        "signal_id": "pfep_kanban_implementation",
-        "gold": "direct",
-        "note": "Kanban kitting on products with consistent ship weekly ship quantities"
-      },
-      {
-        "kind": "false negative",
-        "doc_id": "edgar:0000872589-26-000034:regn-20260930.htm",
-        "title": "10-Q filed 2026-10-30 (period 2026-09-30)",
-        "company": "REGENERON PHARMACEUTICALS, INC.",
-        "signal_id": "erp_modernization",
-        "gold": "direct",
-        "note": "early stages of a multi-year project to implement a new ERP system"
-      },
-      {
         "kind": "false positive",
+        "split": "test",
         "doc_id": "edgar:0000872589-26-000034:regn-20260930.htm",
         "title": "10-Q filed 2026-10-30 (period 2026-09-30)",
         "company": "REGENERON PHARMACEUTICALS, INC.",
@@ -326,6 +452,7 @@
       },
       {
         "kind": "false negative",
+        "split": "test",
         "doc_id": "edgar:0000872589-26-000034:regn-20260930.htm",
         "title": "10-Q filed 2026-10-30 (period 2026-09-30)",
         "company": "REGENERON PHARMACEUTICALS, INC.",
@@ -335,6 +462,17 @@
       },
       {
         "kind": "false negative",
+        "split": "test",
+        "doc_id": "edgar:0000872589-26-000034:regn-20260930.htm",
+        "title": "10-Q filed 2026-10-30 (period 2026-09-30)",
+        "company": "REGENERON PHARMACEUTICALS, INC.",
+        "signal_id": "erp_modernization",
+        "gold": "direct",
+        "note": "early stages of a multi-year project to implement a new ERP system"
+      },
+      {
+        "kind": "false negative",
+        "split": "dev",
         "doc_id": "edgar:0001193125-26-449723:adtn-20260930.htm",
         "title": "10-Q filed 2026-11-05 (period 2026-09-30)",
         "company": "ADTRAN Holdings, Inc.",
@@ -344,6 +482,7 @@
       },
       {
         "kind": "false negative",
+        "split": "dev",
         "doc_id": "edgar:0001193125-26-449723:adtn-20260930.htm",
         "title": "10-Q filed 2026-11-05 (period 2026-09-30)",
         "company": "ADTRAN Holdings, Inc.",
@@ -353,6 +492,7 @@
       },
       {
         "kind": "false positive",
+        "split": "dev",
         "doc_id": "edgar:0000060519-26-000042:lpx-20260930.htm",
         "title": "10-Q filed 2026-11-03 (period 2026-09-30)",
         "company": "LOUISIANA-PACIFIC CORP",
@@ -366,6 +506,7 @@
       },
       {
         "kind": "false positive",
+        "split": "test",
         "doc_id": "edgar:0001104659-26-036846:tmb-20251231x10k.htm",
         "title": "10-K filed 2026-03-30 (period 2025-12-31)",
         "company": "Terrestrial Energy Inc. /DE/",
@@ -379,6 +520,7 @@
       },
       {
         "kind": "false positive",
+        "split": "test",
         "doc_id": "edgar:0001104659-26-036846:tmb-20251231x10k.htm",
         "title": "10-K filed 2026-03-30 (period 2025-12-31)",
         "company": "Terrestrial Energy Inc. /DE/",
@@ -392,6 +534,7 @@
       },
       {
         "kind": "false positive",
+        "split": "test",
         "doc_id": "edgar:0001628280-26-009514:exhibit1052cordensupplya.htm",
         "title": "10-K filed 2026-02-19 (period 2025-12-31)",
         "company": "MADRIGAL PHARMACEUTICALS, INC.",
@@ -402,11 +545,108 @@
         "detector": "keyword",
         "confidence": 0.75,
         "note": ""
+      },
+      {
+        "kind": "false positive",
+        "split": "holdout",
+        "doc_id": "greenhouse:kairospower:6223181004",
+        "title": "Manager, Manufacturing Planning",
+        "company": "Kairos Power",
+        "signal_id": "increasing_product_variety",
+        "pred": "direct",
+        "quote": "Demonstrated experience designing or substantially improving an integrated manufacturing planning and production-control framework in a complex, high-mix, prototype, or engineer-to-order environment, including cross-functional procedures and sustained adoption.",
+        "reason": "Keyword match: /\\bhigh[- ]mix\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": ""
+      },
+      {
+        "kind": "false negative",
+        "split": "holdout",
+        "doc_id": "greenhouse:spacex:8934076002",
+        "title": "Production Scheduler (Starship)",
+        "company": "SpaceX",
+        "signal_id": "emergency_purchases_expediting",
+        "gold": "indirect",
+        "note": "lead the charge to pull this hardware into your production area"
+      },
+      {
+        "kind": "false positive",
+        "split": "holdout",
+        "doc_id": "greenhouse:oura:4333280009",
+        "title": "Senior Supply Planner",
+        "company": "Oura",
+        "signal_id": "material_shortages_disrupt_production",
+        "pred": "direct",
+        "quote": "Partner with contract manufacturers and sourcing to build constrained supply plans that account for component lead times, minimum order quantities, capacity limits, and allocation during supply shortages.",
+        "reason": "Keyword match: /\\b(material|parts?|component|supply|raw material)\\s+shortages?\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": "supply planner; 'allocation during supply shortages' is planning under shortages at contract manufacturers, not production disruption; excess/obsolescence mitigation is a generic duty"
+      },
+      {
+        "kind": "false positive",
+        "split": "holdout",
+        "doc_id": "lever:velo3d:e7ec853f-7741-47cc-8bf0-31deaea872af",
+        "title": "Sr. Buyer",
+        "company": "Velo3D",
+        "signal_id": "increasing_product_variety",
+        "pred": "direct",
+        "quote": "Operating in a high-mix, low-volume capital equipment environment, this role goes well beyond PO execution: you will develop commodity strategies, lead supplier negotiations, drive cost and risk reduction, and partner cross-functionally with Engineering, Operations, and Quality.",
+        "reason": "Keyword match: /\\bhigh[- ]mix\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": "'high-mix, low-volume' is not product-variety growth (consistent with dev/test labels)"
+      },
+      {
+        "kind": "false positive",
+        "split": "holdout",
+        "doc_id": "lever:zoox:1f58ca3f-fedd-4156-baff-5fc2c1825112",
+        "title": "Second Shift Lead, Senior Logistics Operations Associate",
+        "company": "Zoox",
+        "signal_id": "erp_modernization",
+        "pred": "direct",
+        "quote": "Experience working with SAP (S4 Hana highly preferred)",
+        "reason": "Keyword match: /\\bS/?4\\s?HANA\\b/",
+        "detector": "keyword",
+        "confidence": 0.75,
+        "note": "warehouse operations lead; S/4HANA is a candidate qualification"
+      },
+      {
+        "kind": "false negative",
+        "split": "holdout",
+        "doc_id": "greenhouse:fervoenergy:4430958009",
+        "title": "Logistics Coordinator",
+        "company": "Fervo Energy",
+        "signal_id": "emergency_purchases_expediting",
+        "gold": "direct",
+        "note": "expedite time-sensitive site material requests"
+      },
+      {
+        "kind": "false negative",
+        "split": "holdout",
+        "doc_id": "greenhouse:epirus:5995477004",
+        "title": "Senior Procurement Agent",
+        "company": "Epirus",
+        "signal_id": "material_shortages_disrupt_production",
+        "gold": "direct",
+        "note": "help our products get built on time by ... preventing critical shortages (borderline: stated as the role's success measure)"
+      },
+      {
+        "kind": "false negative",
+        "split": "holdout",
+        "doc_id": "edgar:0000057131-26-000019:lzb-20260425.htm",
+        "title": "10-K filed 2026-06-16 (period 2026-04-25)",
+        "company": "LA-Z-BOY INC",
+        "signal_id": "material_shortages_disrupt_production",
+        "gold": "direct",
+        "note": "quantity shortages of such materials or parts have had ... a significant negative impact; experienced significant unavailability or delay of raw materials, parts"
       }
     ],
     "per_doc": [
       {
         "doc_id": "greenhouse:tenstorrent:5302197007",
+        "split": "dev",
         "gold": {
           "emergency_purchases_expediting": "direct"
         },
@@ -420,6 +660,7 @@
       },
       {
         "doc_id": "greenhouse:rocketlab:8059313003",
+        "split": "test",
         "gold": {},
         "pred": {
           "corporate_ai_initiative": [
@@ -431,6 +672,7 @@
       },
       {
         "doc_id": "greenhouse:flyzipline:7805068003",
+        "split": "dev",
         "gold": {},
         "pred": {
           "supplier_delay_manual_investigation": [
@@ -442,6 +684,7 @@
       },
       {
         "doc_id": "greenhouse:machindustries:4527749009",
+        "split": "test",
         "gold": {
           "material_shortages_disrupt_production": "direct",
           "supplier_delay_manual_investigation": "indirect",
@@ -462,6 +705,7 @@
       },
       {
         "doc_id": "greenhouse:spacex:8912402002",
+        "split": "dev",
         "gold": {
           "material_shortages_disrupt_production": "direct"
         },
@@ -475,6 +719,7 @@
       },
       {
         "doc_id": "lever:hermeus:0918a728-79e5-4c66-9f80-1aaae6931672",
+        "split": "test",
         "gold": {
           "emergency_purchases_expediting": "direct"
         },
@@ -488,6 +733,7 @@
       },
       {
         "doc_id": "greenhouse:ursamajor:4729861005",
+        "split": "dev",
         "gold": {},
         "pred": {
           "confirmed_vs_requested_dates": [
@@ -504,6 +750,7 @@
       },
       {
         "doc_id": "greenhouse:divergent:5449178008",
+        "split": "test",
         "gold": {
           "material_shortages_disrupt_production": "direct",
           "supplier_delay_manual_investigation": "direct"
@@ -523,6 +770,7 @@
       },
       {
         "doc_id": "ashby:formenergy:6715c60a-f0a3-4867-ad8f-4efc66c488fb",
+        "split": "dev",
         "gold": {
           "erp_modernization": "indirect"
         },
@@ -536,6 +784,7 @@
       },
       {
         "doc_id": "ashby:saronic:c69d21e9-2213-44b6-9a23-c7e4637d02e0",
+        "split": "test",
         "gold": {
           "emergency_purchases_expediting": "direct",
           "material_shortages_disrupt_production": "direct",
@@ -566,6 +815,7 @@
       },
       {
         "doc_id": "ashby:whoop:fa31c080-9bc5-432c-b6e1-5577fcce97e7",
+        "split": "dev",
         "gold": {},
         "pred": {
           "excess_and_shortage_coexist": [
@@ -577,6 +827,7 @@
       },
       {
         "doc_id": "lever:zoox:9b088854-b5e0-49e2-a368-e82220c0b375",
+        "split": "test",
         "gold": {},
         "pred": {
           "erp_modernization": [
@@ -588,11 +839,13 @@
       },
       {
         "doc_id": "greenhouse:kairospower:6225009004",
+        "split": "dev",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:formlabs:8281472",
+        "split": "test",
         "gold": {
           "pfep_kanban_implementation": "direct",
           "manual_daily_shortage_reports": "indirect"
@@ -607,6 +860,7 @@
       },
       {
         "doc_id": "greenhouse:relativity:8967646002",
+        "split": "dev",
         "gold": {
           "manual_daily_shortage_reports": "indirect",
           "material_shortages_disrupt_production": "indirect"
@@ -621,6 +875,7 @@
       },
       {
         "doc_id": "greenhouse:vast:4611326006",
+        "split": "test",
         "gold": {
           "emergency_purchases_expediting": "direct",
           "confirmed_vs_requested_dates": "indirect",
@@ -636,6 +891,7 @@
       },
       {
         "doc_id": "greenhouse:flyzipline:7531483003",
+        "split": "dev",
         "gold": {
           "emergency_purchases_expediting": "indirect"
         },
@@ -643,41 +899,49 @@
       },
       {
         "doc_id": "greenhouse:psiquantum:8203703003",
+        "split": "test",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:divergent:5498356008",
+        "split": "dev",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:rocketlab:7827349003",
+        "split": "test",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:vast:4723412006",
+        "split": "dev",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "ashby:saronic:a9050093-5d77-4054-bb6c-06280eb68800",
+        "split": "test",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:oura:4304779009",
+        "split": "dev",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:ursamajor:4737757005",
+        "split": "test",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
+        "split": "dev",
         "gold": {
           "material_shortages_disrupt_production": "direct",
           "pfep_kanban_implementation": "direct",
@@ -695,11 +959,17 @@
             "direct",
             0.75,
             "keyword"
+          ],
+          "pfep_kanban_implementation": [
+            "direct",
+            0.75,
+            "keyword"
           ]
         }
       },
       {
         "doc_id": "edgar:0000872589-26-000034:regn-20260930.htm",
+        "split": "test",
         "gold": {
           "erp_modernization": "direct",
           "corporate_ai_initiative": "direct"
@@ -714,6 +984,7 @@
       },
       {
         "doc_id": "edgar:0001193125-26-449723:adtn-20260930.htm",
+        "split": "dev",
         "gold": {
           "material_shortages_disrupt_production": "direct",
           "excess_and_shortage_coexist": "indirect"
@@ -722,11 +993,13 @@
       },
       {
         "doc_id": "edgar:0001654954-26-003102:scnd_10k.htm",
+        "split": "test",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "edgar:0000060519-26-000042:lpx-20260930.htm",
+        "split": "dev",
         "gold": {},
         "pred": {
           "inventory_reduction_mandate": [
@@ -738,6 +1011,7 @@
       },
       {
         "doc_id": "edgar:0001104659-26-036846:tmb-20251231x10k.htm",
+        "split": "test",
         "gold": {},
         "pred": {
           "supplier_delay_manual_investigation": [
@@ -754,6 +1028,7 @@
       },
       {
         "doc_id": "edgar:0001104659-26-126257:msai-20260930x10q.htm",
+        "split": "dev",
         "gold": {
           "supplier_delay_manual_investigation": "direct"
         },
@@ -767,6 +1042,7 @@
       },
       {
         "doc_id": "edgar:0001628280-26-009514:exhibit1052cordensupplya.htm",
+        "split": "test",
         "gold": {},
         "pred": {
           "safety_stock_lead_time_review": [
@@ -778,56 +1054,1263 @@
       },
       {
         "doc_id": "greenhouse:kalshi:7522400003",
+        "split": "dev",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:kalshi:6598283003",
+        "split": "test",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:kalshi:7492367003",
+        "split": "dev",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:nuro:8396167",
+        "split": "test",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:nuro:8025016",
+        "split": "dev",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:fervoenergy:4431105009",
+        "split": "test",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:formlabs:8237585",
+        "split": "dev",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:formlabs:8316018",
+        "split": "test",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:rocketlab:7504821003",
+        "split": "dev",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:rocketlab:8034766003",
+        "split": "test",
         "gold": {},
         "pred": {}
       },
       {
         "doc_id": "greenhouse:zipline:8034610003",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:kairospower:6223181004",
+        "split": "holdout",
+        "gold": {
+          "frequent_schedule_revisions": "direct",
+          "erp_modernization": "direct"
+        },
+        "pred": {
+          "frequent_schedule_revisions": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "increasing_product_variety": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "erp_modernization": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:spacex:8934076002",
+        "split": "holdout",
+        "gold": {
+          "material_shortages_disrupt_production": "direct",
+          "emergency_purchases_expediting": "indirect"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "lever:brightmachines:621851a4-6b78-4e35-8663-a8bb6852bed5",
+        "split": "holdout",
+        "gold": {
+          "material_shortages_disrupt_production": "direct"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:oura:4333280009",
+        "split": "holdout",
+        "gold": {},
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "lever:velo3d:e7ec853f-7741-47cc-8bf0-31deaea872af",
+        "split": "holdout",
+        "gold": {
+          "safety_stock_lead_time_review": "direct"
+        },
+        "pred": {
+          "safety_stock_lead_time_review": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "increasing_product_variety": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "lever:zoox:1f58ca3f-fedd-4156-baff-5fc2c1825112",
+        "split": "holdout",
+        "gold": {},
+        "pred": {
+          "erp_modernization": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:fervoenergy:4430958009",
+        "split": "holdout",
+        "gold": {
+          "emergency_purchases_expediting": "direct"
+        },
+        "pred": {}
+      },
+      {
+        "doc_id": "ashby:helion:c2eaddbd-8e7c-4d6b-9a6a-d29a7ae58f52",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:astranis:4718774006",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:epirus:5995477004",
+        "split": "holdout",
+        "gold": {
+          "material_shortages_disrupt_production": "direct"
+        },
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:tenstorrent:5280714007",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "edgar:0001104659-26-014319:oi-20251231x10k.htm",
+        "split": "holdout",
+        "gold": {
+          "inventory_reduction_mandate": "direct"
+        },
+        "pred": {
+          "inventory_reduction_mandate": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0000057131-26-000019:lzb-20260425.htm",
+        "split": "holdout",
+        "gold": {
+          "inventory_reduction_mandate": "direct",
+          "material_shortages_disrupt_production": "direct",
+          "corporate_ai_initiative": "direct"
+        },
+        "pred": {
+          "inventory_reduction_mandate": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "corporate_ai_initiative": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0000097134-26-000015:tnc-20260331.htm",
+        "split": "holdout",
+        "gold": {
+          "erp_modernization": "direct",
+          "emergency_purchases_expediting": "direct"
+        },
+        "pred": {
+          "emergency_purchases_expediting": [
+            "direct",
+            0.75,
+            "keyword"
+          ],
+          "erp_modernization": [
+            "direct",
+            0.75,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:kalshi:7532362003",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:olipop:8214556003",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:divergent:5375986008",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:figureai:4692572006",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      }
+    ]
+  },
+  {
+    "generated_at": "2026-12-05T09:39:35+00:00",
+    "mode": "hybrid (keyword + LLM)",
+    "model": "openai:gpt-6.2-sol",
+    "split": "all",
+    "documents": 61,
+    "negatives": 37,
+    "docs_with_llm": 50,
+    "gold_matches": {
+      "direct": 33,
+      "indirect": 11
+    },
+    "metrics": {
+      "direct": {
+        "tp": 27,
+        "fp": 1,
+        "fn": 6,
+        "precision": 0.9642857142857143,
+        "recall": 0.8181818181818182,
+        "f1": 0.8852459016393442
+      },
+      "indirect": {
+        "tp": 3,
+        "fp": 4,
+        "fn": 8,
+        "precision": 0.42857142857142855,
+        "recall": 0.2727272727272727,
+        "f1": 0.33333333333333326
+      },
+      "any": {
+        "tp": 32,
+        "fp": 3,
+        "fn": 12,
+        "precision": 0.9142857142857143,
+        "recall": 0.7272727272727273,
+        "f1": 0.810126582278481
+      }
+    },
+    "by_split": {
+      "holdout": {
+        "direct": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.6923076923076923,
+          "f1": 0.8181818181818181
+        },
+        "indirect": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "any": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.6428571428571429,
+          "f1": 0.782608695652174
+        }
+      },
+      "test": {
+        "direct": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9090909090909091,
+          "f1": 0.9523809523809523
+        },
+        "indirect": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25
+        },
+        "any": {
+          "tp": 11,
+          "fp": 2,
+          "fn": 5,
+          "precision": 0.8461538461538461,
+          "recall": 0.6875,
+          "f1": 0.7586206896551724
+        }
+      },
+      "dev": {
+        "direct": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8888888888888888,
+          "recall": 0.8888888888888888,
+          "f1": 0.8888888888888888
+        },
+        "indirect": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1": 0.4444444444444445
+        },
+        "any": {
+          "tp": 12,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9230769230769231,
+          "recall": 0.8571428571428571,
+          "f1": 0.888888888888889
+        }
+      },
+      "all": {
+        "direct": {
+          "tp": 27,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.9642857142857143,
+          "recall": 0.8181818181818182,
+          "f1": 0.8852459016393442
+        },
+        "indirect": {
+          "tp": 3,
+          "fp": 4,
+          "fn": 8,
+          "precision": 0.42857142857142855,
+          "recall": 0.2727272727272727,
+          "f1": 0.33333333333333326
+        },
+        "any": {
+          "tp": 32,
+          "fp": 3,
+          "fn": 12,
+          "precision": 0.9142857142857143,
+          "recall": 0.7272727272727273,
+          "f1": 0.810126582278481
+        }
+      }
+    },
+    "split_sizes": {
+      "holdout": 18,
+      "test": 21,
+      "dev": 22
+    },
+    "llm": {
+      "calls": 0,
+      "cache_hits": 50,
+      "failed_calls": 0,
+      "failures": [],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "errors": [
+      {
+        "kind": "false negative",
+        "split": "test",
+        "doc_id": "greenhouse:machindustries:4527749009",
+        "title": "Production Scheduler",
+        "company": "Mach Industries",
+        "signal_id": "frequent_schedule_revisions",
+        "gold": "indirect",
+        "note": "navigating evolving priorities; evaluate impact of shifting program priorities on schedules"
+      },
+      {
+        "kind": "false negative",
+        "split": "test",
+        "doc_id": "greenhouse:machindustries:4527749009",
+        "title": "Production Scheduler",
+        "company": "Mach Industries",
+        "signal_id": "supplier_delay_manual_investigation",
+        "gold": "indirect",
+        "note": "Evaluate the impact of ... material delays ... on production schedules"
+      },
+      {
+        "kind": "wrong match type",
+        "split": "dev",
+        "doc_id": "ashby:formenergy:6715c60a-f0a3-4867-ad8f-4efc66c488fb",
+        "title": "Production Planner",
+        "company": "Form Energy",
+        "signal_id": "erp_modernization",
+        "gold": "indirect",
+        "pred": "direct",
+        "quote": "Partner with IT and Oracle support teams for upgrades, configuration changes, and module enhancements.",
+        "reason": "The role explicitly supports upgrades and enhancements to Form Energy's Oracle ERP, but the posting does not establish a separate planning pain signal.",
+        "detector": "llm",
+        "confidence": 0.95
+      },
+      {
+        "kind": "false negative",
+        "split": "test",
+        "doc_id": "ashby:saronic:c69d21e9-2213-44b6-9a23-c7e4637d02e0",
+        "title": "Material Expeditor",
+        "company": "Saronic Technologies",
+        "signal_id": "supplier_delay_manual_investigation",
+        "gold": "indirect",
+        "note": "Monitor and track open purchase orders ... identify late deliveries and drive timely resolution"
+      },
+      {
+        "kind": "false negative",
+        "split": "test",
+        "doc_id": "greenhouse:formlabs:8281472",
+        "title": "Global Sourcing Manager",
+        "company": "Formlabs",
+        "signal_id": "manual_daily_shortage_reports",
+        "gold": "indirect",
+        "note": "Maintain clear-to-build reports ahead of NPI builds"
+      },
+      {
+        "kind": "false negative",
+        "split": "dev",
+        "doc_id": "greenhouse:relativity:8967646002",
+        "title": "Production Planner",
+        "company": "Relativity Space",
+        "signal_id": "material_shortages_disrupt_production",
+        "gold": "indirect",
+        "note": "shortages tracked against the schedule; escalate blockers to protect the schedule"
+      },
+      {
+        "kind": "false positive",
+        "split": "test",
+        "doc_id": "greenhouse:vast:4611326006",
+        "title": "Demand & Supply Planner",
+        "company": "Vast",
+        "signal_id": "material_shortages_disrupt_production",
+        "pred": "indirect",
+        "quote": "Serve as a key resource in Clear-to-Build and Material Readiness meetings, providing accurate material availability insights and resolving constraints.",
+        "reason": "The planner resolves material constraints in Clear-to-Build meetings, which suggests that unavailable parts can hold up builds.",
+        "detector": "llm",
+        "confidence": 0.79,
+        "note": ""
+      },
+      {
+        "kind": "false negative",
+        "split": "test",
+        "doc_id": "greenhouse:vast:4611326006",
+        "title": "Demand & Supply Planner",
+        "company": "Vast",
+        "signal_id": "manual_daily_shortage_reports",
+        "gold": "direct",
+        "note": "Line of Balance (LOB), shortage reports, long-lead trackers"
+      },
+      {
+        "kind": "wrong match type",
+        "split": "dev",
+        "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
+        "title": "10-K filed 2025-12-17 (period 2025-09-28)",
+        "company": "Optex Systems Holdings Inc",
+        "signal_id": "material_shortages_disrupt_production",
+        "gold": "direct",
+        "pred": "indirect",
+        "quote": "The\ndelays in key components, combined with labor shortages experienced in fiscal year 2023, negatively impacted our production levels\nand pushed the delivery dates of several of our contracts into fiscal year 2025 and early fiscal year 2026.",
+        "reason": "The filing identifies the delayed components as parts Optex was short of and says the delays contributed to lower production and later contract deliveries.",
+        "detector": "llm",
+        "confidence": 0.98
+      },
+      {
+        "kind": "false positive",
+        "split": "dev",
+        "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
+        "title": "10-K filed 2025-12-17 (period 2025-09-28)",
+        "company": "Optex Systems Holdings Inc",
+        "signal_id": "supplier_delay_manual_investigation",
+        "pred": "indirect",
+        "quote": "The\ndelays in key components, combined with labor shortages experienced in fiscal year 2023, negatively impacted our production levels\nand pushed the delivery dates of several of our contracts into fiscal year 2025 and early fiscal year 2026.",
+        "reason": "The filing attributes the component delays to suppliers and reports that those delays helped push back Optex\u2019s own contract deliveries.",
+        "detector": "llm",
+        "confidence": 0.96,
+        "note": ""
+      },
+      {
+        "kind": "false negative",
+        "split": "dev",
+        "doc_id": "edgar:0001193125-26-449723:adtn-20260930.htm",
+        "title": "10-Q filed 2026-11-05 (period 2026-09-30)",
+        "company": "ADTRAN Holdings, Inc.",
+        "signal_id": "excess_and_shortage_coexist",
+        "gold": "indirect",
+        "note": "write downs of excess or obsolete inventory alongside real supply shortages"
+      },
+      {
+        "kind": "false positive",
+        "split": "test",
+        "doc_id": "edgar:0001654954-26-003102:scnd_10k.htm",
+        "title": "10-K filed 2026-03-31 (period 2025-12-31)",
+        "company": "SCIENTIFIC INDUSTRIES INC",
+        "signal_id": "safety_stock_lead_time_review",
+        "pred": "indirect",
+        "quote": "To minimize the risk of supply shortages, the Company keeps more than normal quantities on hand of the critical components that cannot easily be procured or, where feasible and cost effective, purchases are made from more than one supplier.",
+        "reason": "The company keeps above-normal quantities of hard-to-source critical components as a buffer against shortages.",
+        "detector": "llm",
+        "confidence": 0.8,
+        "note": ""
+      },
+      {
+        "kind": "false negative",
+        "split": "holdout",
+        "doc_id": "greenhouse:kairospower:6223181004",
+        "title": "Manager, Manufacturing Planning",
+        "company": "Kairos Power",
+        "signal_id": "frequent_schedule_revisions",
+        "gold": "direct",
+        "note": "Govern production priority, sequencing, and schedule changes through impact analysis"
+      },
+      {
+        "kind": "false negative",
+        "split": "holdout",
+        "doc_id": "greenhouse:spacex:8934076002",
+        "title": "Production Scheduler (Starship)",
+        "company": "SpaceX",
+        "signal_id": "emergency_purchases_expediting",
+        "gold": "indirect",
+        "note": "lead the charge to pull this hardware into your production area"
+      },
+      {
+        "kind": "false negative",
+        "split": "holdout",
+        "doc_id": "lever:brightmachines:621851a4-6b78-4e35-8663-a8bb6852bed5",
+        "title": "Material Handler",
+        "company": "Bright Machines",
+        "signal_id": "material_shortages_disrupt_production",
+        "gold": "direct",
+        "note": "Clear to Build analysis ... flagging potential material shortages (borderline: junior role)"
+      },
+      {
+        "kind": "false negative",
+        "split": "holdout",
+        "doc_id": "edgar:0000057131-26-000019:lzb-20260425.htm",
+        "title": "10-K filed 2026-06-16 (period 2026-04-25)",
+        "company": "LA-Z-BOY INC",
+        "signal_id": "material_shortages_disrupt_production",
+        "gold": "direct",
+        "note": "quantity shortages of such materials or parts have had ... a significant negative impact; experienced significant unavailability or delay of raw materials, parts"
+      },
+      {
+        "kind": "false negative",
+        "split": "holdout",
+        "doc_id": "edgar:0000057131-26-000019:lzb-20260425.htm",
+        "title": "10-K filed 2026-06-16 (period 2026-04-25)",
+        "company": "LA-Z-BOY INC",
+        "signal_id": "corporate_ai_initiative",
+        "gold": "direct",
+        "note": "Century Vision strategy ... digital transformation"
+      }
+    ],
+    "per_doc": [
+      {
+        "doc_id": "greenhouse:tenstorrent:5302197007",
+        "split": "dev",
+        "gold": {
+          "emergency_purchases_expediting": "direct"
+        },
+        "pred": {
+          "emergency_purchases_expediting": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:rocketlab:8059313003",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:flyzipline:7805068003",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:machindustries:4527749009",
+        "split": "test",
+        "gold": {
+          "material_shortages_disrupt_production": "direct",
+          "supplier_delay_manual_investigation": "indirect",
+          "frequent_schedule_revisions": "indirect"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:spacex:8912402002",
+        "split": "dev",
+        "gold": {
+          "material_shortages_disrupt_production": "direct"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "lever:hermeus:0918a728-79e5-4c66-9f80-1aaae6931672",
+        "split": "test",
+        "gold": {
+          "emergency_purchases_expediting": "direct"
+        },
+        "pred": {
+          "emergency_purchases_expediting": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:ursamajor:4729861005",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:divergent:5449178008",
+        "split": "test",
+        "gold": {
+          "material_shortages_disrupt_production": "direct",
+          "supplier_delay_manual_investigation": "direct"
+        },
+        "pred": {
+          "supplier_delay_manual_investigation": [
+            "direct",
+            0.9,
+            "keyword"
+          ],
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.98,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "ashby:formenergy:6715c60a-f0a3-4867-ad8f-4efc66c488fb",
+        "split": "dev",
+        "gold": {
+          "erp_modernization": "indirect"
+        },
+        "pred": {
+          "erp_modernization": [
+            "direct",
+            0.95,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "ashby:saronic:c69d21e9-2213-44b6-9a23-c7e4637d02e0",
+        "split": "test",
+        "gold": {
+          "emergency_purchases_expediting": "direct",
+          "material_shortages_disrupt_production": "direct",
+          "supplier_delay_manual_investigation": "indirect"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.9,
+            "keyword"
+          ],
+          "emergency_purchases_expediting": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "ashby:whoop:fa31c080-9bc5-432c-b6e1-5577fcce97e7",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "lever:zoox:9b088854-b5e0-49e2-a368-e82220c0b375",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:kairospower:6225009004",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:formlabs:8281472",
+        "split": "test",
+        "gold": {
+          "pfep_kanban_implementation": "direct",
+          "manual_daily_shortage_reports": "indirect"
+        },
+        "pred": {
+          "pfep_kanban_implementation": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:relativity:8967646002",
+        "split": "dev",
+        "gold": {
+          "manual_daily_shortage_reports": "indirect",
+          "material_shortages_disrupt_production": "indirect"
+        },
+        "pred": {
+          "manual_daily_shortage_reports": [
+            "indirect",
+            0.8,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:vast:4611326006",
+        "split": "test",
+        "gold": {
+          "emergency_purchases_expediting": "direct",
+          "confirmed_vs_requested_dates": "indirect",
+          "manual_daily_shortage_reports": "direct"
+        },
+        "pred": {
+          "emergency_purchases_expediting": [
+            "direct",
+            0.98,
+            "llm"
+          ],
+          "confirmed_vs_requested_dates": [
+            "indirect",
+            0.77,
+            "llm"
+          ],
+          "material_shortages_disrupt_production": [
+            "indirect",
+            0.79,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:flyzipline:7531483003",
+        "split": "dev",
+        "gold": {
+          "emergency_purchases_expediting": "indirect"
+        },
+        "pred": {
+          "emergency_purchases_expediting": [
+            "indirect",
+            0.97,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:psiquantum:8203703003",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:divergent:5498356008",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:rocketlab:7827349003",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:vast:4723412006",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "ashby:saronic:a9050093-5d77-4054-bb6c-06280eb68800",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:oura:4304779009",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:ursamajor:4737757005",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "edgar:0001493152-25-028071:form10-k.htm",
+        "split": "dev",
+        "gold": {
+          "material_shortages_disrupt_production": "direct",
+          "pfep_kanban_implementation": "direct",
+          "safety_stock_lead_time_review": "direct",
+          "emergency_purchases_expediting": "direct",
+          "erp_modernization": "direct"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "indirect",
+            0.98,
+            "llm"
+          ],
+          "safety_stock_lead_time_review": [
+            "direct",
+            0.9,
+            "keyword"
+          ],
+          "pfep_kanban_implementation": [
+            "direct",
+            0.9,
+            "keyword"
+          ],
+          "supplier_delay_manual_investigation": [
+            "indirect",
+            0.96,
+            "llm"
+          ],
+          "emergency_purchases_expediting": [
+            "direct",
+            0.99,
+            "llm"
+          ],
+          "erp_modernization": [
+            "direct",
+            0.95,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0000872589-26-000034:regn-20260930.htm",
+        "split": "test",
+        "gold": {
+          "erp_modernization": "direct",
+          "corporate_ai_initiative": "direct"
+        },
+        "pred": {
+          "corporate_ai_initiative": [
+            "direct",
+            0.9,
+            "keyword"
+          ],
+          "erp_modernization": [
+            "direct",
+            0.99,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0001193125-26-449723:adtn-20260930.htm",
+        "split": "dev",
+        "gold": {
+          "material_shortages_disrupt_production": "direct",
+          "excess_and_shortage_coexist": "indirect"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0001654954-26-003102:scnd_10k.htm",
+        "split": "test",
+        "gold": {},
+        "pred": {
+          "safety_stock_lead_time_review": [
+            "indirect",
+            0.8,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0000060519-26-000042:lpx-20260930.htm",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "edgar:0001104659-26-036846:tmb-20251231x10k.htm",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "edgar:0001104659-26-126257:msai-20260930x10q.htm",
+        "split": "dev",
+        "gold": {
+          "supplier_delay_manual_investigation": "direct"
+        },
+        "pred": {
+          "supplier_delay_manual_investigation": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0001628280-26-009514:exhibit1052cordensupplya.htm",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:kalshi:7522400003",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:kalshi:6598283003",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:kalshi:7492367003",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:nuro:8396167",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:nuro:8025016",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:fervoenergy:4431105009",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:formlabs:8237585",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:formlabs:8316018",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:rocketlab:7504821003",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:rocketlab:8034766003",
+        "split": "test",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:zipline:8034610003",
+        "split": "dev",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:kairospower:6223181004",
+        "split": "holdout",
+        "gold": {
+          "frequent_schedule_revisions": "direct",
+          "erp_modernization": "direct"
+        },
+        "pred": {
+          "erp_modernization": [
+            "direct",
+            0.98,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:spacex:8934076002",
+        "split": "holdout",
+        "gold": {
+          "material_shortages_disrupt_production": "direct",
+          "emergency_purchases_expediting": "indirect"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "lever:brightmachines:621851a4-6b78-4e35-8663-a8bb6852bed5",
+        "split": "holdout",
+        "gold": {
+          "material_shortages_disrupt_production": "direct"
+        },
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:oura:4333280009",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "lever:velo3d:e7ec853f-7741-47cc-8bf0-31deaea872af",
+        "split": "holdout",
+        "gold": {
+          "safety_stock_lead_time_review": "direct"
+        },
+        "pred": {
+          "safety_stock_lead_time_review": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "lever:zoox:1f58ca3f-fedd-4156-baff-5fc2c1825112",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:fervoenergy:4430958009",
+        "split": "holdout",
+        "gold": {
+          "emergency_purchases_expediting": "direct"
+        },
+        "pred": {
+          "emergency_purchases_expediting": [
+            "direct",
+            0.98,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "ashby:helion:c2eaddbd-8e7c-4d6b-9a6a-d29a7ae58f52",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:astranis:4718774006",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:epirus:5995477004",
+        "split": "holdout",
+        "gold": {
+          "material_shortages_disrupt_production": "direct"
+        },
+        "pred": {
+          "material_shortages_disrupt_production": [
+            "direct",
+            0.94,
+            "llm"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:tenstorrent:5280714007",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "edgar:0001104659-26-014319:oi-20251231x10k.htm",
+        "split": "holdout",
+        "gold": {
+          "inventory_reduction_mandate": "direct"
+        },
+        "pred": {
+          "inventory_reduction_mandate": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0000057131-26-000019:lzb-20260425.htm",
+        "split": "holdout",
+        "gold": {
+          "inventory_reduction_mandate": "direct",
+          "material_shortages_disrupt_production": "direct",
+          "corporate_ai_initiative": "direct"
+        },
+        "pred": {
+          "inventory_reduction_mandate": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "edgar:0000097134-26-000015:tnc-20260331.htm",
+        "split": "holdout",
+        "gold": {
+          "erp_modernization": "direct",
+          "emergency_purchases_expediting": "direct"
+        },
+        "pred": {
+          "emergency_purchases_expediting": [
+            "direct",
+            0.9,
+            "keyword"
+          ],
+          "erp_modernization": [
+            "direct",
+            0.9,
+            "keyword"
+          ]
+        }
+      },
+      {
+        "doc_id": "greenhouse:kalshi:7532362003",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:olipop:8214556003",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:divergent:5375986008",
+        "split": "holdout",
+        "gold": {},
+        "pred": {}
+      },
+      {
+        "doc_id": "greenhouse:figureai:4692572006",
+        "split": "holdout",
         "gold": {},
         "pred": {}
       }

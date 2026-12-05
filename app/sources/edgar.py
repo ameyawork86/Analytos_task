@@ -17,8 +17,10 @@ from app.sources.base import ScanRequest, SourceConnector, parse_dt, register
 from app.text import US_STATES, html_to_text, in_region
 
 EMPLOYEES_RE = re.compile(
-    r"(?:approximately|about|had|employ(?:ed|s)?|total of)\s+([\d,]{2,7})\s+"
-    r"(?:full[- ]time\s+|total\s+|permanent\s+|global\s+)?(?:employees|associates|team members|people|personnel)",
+    r"(?:approximately|about|over|more than|nearly|had|employ(?:ed|s)?|total of|workforce of|equivalent of)\s+"
+    r"([\d,]{2,7})\s+"
+    r"(?:[a-z][a-z-]*\s+){0,3}?"  # up to three qualifiers: "regular full-time", "full-time equivalent", "global"
+    r"(?:employees|associates|team members|people|personnel|individuals|persons|workers)\b",
     re.I,
 )
 

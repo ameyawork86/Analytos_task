@@ -17,9 +17,17 @@ from urllib.parse import urlparse
 
 import httpx
 
-from app.config import DATA_DIR
+from app.config import DATA_DIR, ROOT
 from app.runlog import RunLog
 
+
+
+def _rel(path: Path) -> str:
+    """Cache path relative to the project root, so stored documents never carry a machine-specific home directory."""
+    try:
+        return path.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.name
 
 class FetchError(Exception):
     pass
@@ -112,7 +120,7 @@ class Fetcher:
             if self.offline or datetime.now(timezone.utc) - fetched < self.ttl:
                 if self.runlog:
                     self.runlog.incr(cache_hits=1)
-                return cached["payload"], str(path)
+                return cached["payload"], _rel(path)
         if self.offline:
             raise OfflineMiss(f"not in cache: {full_url}")
 
@@ -138,7 +146,7 @@ class Fetcher:
                                 "fetched_at": datetime.now(timezone.utc).isoformat(), "payload": payload}),
                     encoding="utf-8",
                 )
-                return payload, str(path)
+                return payload, _rel(path)
             except (httpx.HTTPError, FetchError, ValueError) as e:
                 last_err = e
                 if "not retried" in str(e) or attempt == self.max_retries:
